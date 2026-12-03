@@ -1,18 +1,1578 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Single Scena — Prototypy</title>
+<title>Single Scena — strona główna</title>
 <style>
-  body{font-family:system-ui,sans-serif;background:#0b0a09;color:#f5f1e6;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;gap:18px}
-  a{display:block;background:#d7ab5a;color:#1a1510;text-decoration:none;padding:14px 28px;border-radius:10px;font-weight:600;font-size:16px}
-  h1{font-weight:500}
+
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap');
+  body { margin: 0; background: #0b0a09; font-family: 'Work Sans', sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  .nav-link:hover { color: #d7ab5a; }
+  .btn-gold:hover { background: #e0b968; }
+  .btn-outline:hover { background: rgba(215,171,90,0.12); }
+  .card:hover { border-color: rgba(215,171,90,0.5); transform: translateY(-2px); }
+  .req-btn:hover { background: rgba(215,171,90,0.15); border-color: #d7ab5a; }
+  .icon-link:hover { color: #d7ab5a; border-color: #d7ab5a; }
+  input, textarea, select { font-family: 'Work Sans', sans-serif; }
+  input::placeholder, textarea::placeholder { color: #6b655a; }
+  button { font-family: 'Work Sans', sans-serif; cursor: pointer; }
+
+  .hoverlight { transition: filter .9s cubic-bezier(.25,.1,.25,1), transform .9s cubic-bezier(.25,.1,.25,1); }
+  .hoverlight:hover { filter: brightness(1.12) saturate(1.03); transform: scale(1.015); }
+
+  .onas-photos { display: flex; gap: 14px; align-items: flex-start; }
+  .onas-col { display: flex; flex-direction: column; gap: 14px; flex: 1; min-width: 0; }
+  .onas-col-b { margin-top: 36px; }
+  .onas-photos img { width: 100%; object-fit: cover; border: 1px solid rgba(215,171,90,0.2); border-radius: 3px; display: block; }
+  .onas-col-a img:nth-child(1) { height: 148px; }
+  .onas-col-a img:nth-child(2) { height: 236px; }
+  .onas-col-a img:nth-child(3) { height: 148px; }
+  .onas-col-b img:nth-child(1) { height: 258px; }
+  .onas-col-b img:nth-child(2) { height: 182px; }
+  @media (max-width: 680px) {
+    .onas-photos { gap: 8px; }
+    .onas-col { gap: 8px; }
+    .onas-col-b { margin-top: 0; }
+    .onas-col-a img, .onas-col-b img { height: 110px !important; }
+  }
+
+  .flex-gallery { display: flex; flex-wrap: wrap; gap: 10px; }
+  .flex-gallery img { flex: 1 1 220px; max-width: calc(25% - 8px); height: 220px; object-fit: cover; border-radius: 3px; transition: filter .9s cubic-bezier(.25,.1,.25,1), transform .9s cubic-bezier(.25,.1,.25,1); }
+  .flex-gallery img:hover { filter: brightness(1.12) saturate(1.03); transform: scale(1.015); }
+
+  .menu-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .menu-tab-btn { white-space: nowrap; flex-shrink: 0; }
+  .menu-tab-btn.active { border-color: #d7ab5a !important; background: rgba(215,171,90,0.18) !important; color: #f5f1e6 !important; }
+  .menu-content-area { overflow-y: auto; }
+  .menu-content-area::-webkit-scrollbar { width: 6px; }
+  .menu-content-area::-webkit-scrollbar-thumb { background: rgba(215,171,90,0.3); border-radius: 4px; }
+  .menu-items-cols { column-count: 2; column-gap: 24px; }
+  @media (max-width: 680px) {
+    .menu-items-cols { column-count: 1; }
+  }
+
+  .hamburger-btn { display: none; }
+  .mobile-menu-panel { display: none; }
+  .btn-text-short { display: none; }
+
+  #site-nav { transition: padding .55s cubic-bezier(.4,0,.2,1); }
+  #site-nav .brandname { transition: font-size .55s cubic-bezier(.4,0,.2,1); }
+  #site-nav .icon-link { transition: width .55s cubic-bezier(.4,0,.2,1), height .55s cubic-bezier(.4,0,.2,1), color .2s ease, border-color .2s ease; }
+  #site-nav .nav-cta { transition: padding .55s cubic-bezier(.4,0,.2,1), font-size .55s cubic-bezier(.4,0,.2,1), background .2s ease; }
+  #site-nav .nav-logo-img { transition: height .55s cubic-bezier(.4,0,.2,1), width .55s cubic-bezier(.4,0,.2,1); }
+  #site-nav.nav-scrolled { padding: 4px 24px !important; }
+  #site-nav.nav-scrolled .nav-logo-img { height: 22px !important; width: 22px !important; }
+  #site-nav.nav-scrolled .brandname { font-size: 13px !important; }
+  #site-nav.nav-scrolled .icon-link { width: 24px !important; height: 24px !important; }
+  #site-nav.nav-scrolled .nav-cta { padding: 6px 14px !important; font-size: 11px !important; }
+
+  @media (max-width: 880px) {
+    .nav-links { display: none !important; }
+    .hamburger-btn { display: flex !important; align-items: center; justify-content: center; }
+  }
+  @media (max-width: 460px) {
+    .brandname { display: none !important; }
+    .nav-cta { padding: 8px 12px !important; font-size: 11px !important; letter-spacing: 0.4px !important; }
+  }
+  @media (max-width: 680px) {
+    .hero-title { font-size: 42px !important; }
+    .section-title { font-size: 28px !important; }
+    .menu-grid-3 { grid-template-columns: 1fr !important; gap: 28px !important; }
+    .concert-row-time { display: none !important; }
+    .concert-compact-cols { column-count: 1 !important; }
+    .hero-block { background-attachment: scroll !important; min-height: 400px !important; padding: 40px 20px !important; }
+    .hero-block h1 { font-size: 44px !important; }
+    .hero-block p { font-size: 15px !important; margin-bottom: 10px !important; }
+    .section-pad { padding-left: 20px !important; padding-right: 20px !important; padding-top: 44px !important; padding-bottom: 44px !important; }
+    .section-pad > div > div:first-child[style*="margin-bottom: 56px"], .section-pad > div[style*="margin-bottom: 56px"] { margin-bottom: 28px !important; }
+    .onas-flex { gap: 32px !important; }
+    .nav-icons-desktop { display: none !important; }
+    #kontakt > div { gap: 28px !important; }
+    #kontakt .card, #kontakt [style*="padding: 36px"] { padding: 24px !important; }
+    #wynajem .card { padding: 24px 20px !important; }
+
+    .concert-teaser-row { padding: 9px 10px !important; gap: 8px !important; flex-wrap: nowrap !important; }
+    .concert-daybox { width: 26px !important; }
+    .concert-daybox > div:first-child { font-size: 14px !important; }
+    .concert-daybox > div:last-child { font-size: 9px !important; }
+    .concert-titlewrap { flex: 1 1 auto !important; min-width: 0 !important; overflow: hidden !important; }
+    .concert-titletext { font-size: 13px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+    .concert-genre, .concert-time { display: none !important; }
+    .concert-teaser-btn { padding: 6px 10px !important; font-size: 11px !important; flex-shrink: 0 !important; white-space: nowrap !important; }
+    .btn-text-full { display: none !important; }
+    .btn-text-short { display: inline !important; }
+  }
+  @media (max-width: 760px) {
+    .flex-gallery img { max-width: calc(50% - 6px); height: 160px; }
+  }
+  .mobile-panel-icons { display: none; }
+  @media (max-width: 680px) {
+    .mobile-panel-icons { display: flex !important; }
+    .flex-gallery { gap: 10px !important; }
+    .flex-gallery img { flex: 1 1 calc(50% - 5px) !important; max-width: calc(50% - 5px) !important; width: calc(50% - 5px) !important; height: auto !important; aspect-ratio: 4 / 3 !important; }
+    .lb-thumb { cursor: pointer; }
+  }
+  .lb-thumb { cursor: pointer; }
+  #wynajem .card { text-align: center; align-items: center; }
+
+  .i18n-en { display: none; }
+  .lang-en .i18n-pl { display: none; }
+  .lang-en .i18n-en { display: inline; }
+  .lang-switch-btn { background: none; border: 1px solid rgba(215,171,90,0.4); color: #cfc8b8; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; padding: 7px 13px; border-radius: 999px; display: flex; align-items: center; gap: 7px; line-height: 1; flex-shrink: 0; white-space: nowrap; font-family: inherit; transition: border-color .2s ease, color .2s ease; }
+  .lang-switch-btn:hover { border-color: #d7ab5a; color: #d7ab5a; }
+  .flag-icon { width: 19px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,0.25); display: block; flex-shrink: 0; }
+  .mnav-s .lang-switch-btn { width: 100%; justify-content: center; padding: 10px 13px; }
+
 </style>
 </head>
 <body>
-  <h1>Single Scena — prototypy</h1>
-  <a href="app/">Aplikacja dla zespołu</a>
-  <a href="panel/">Panel logowania do strony</a>
+<div id="site-root" style="width: 100%; max-width: 100%; background: #0b0a09; color: #efe9dd; overflow-x: hidden;">
+
+  <!-- NAV -->
+  <div id="site-nav" style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; padding: 10px 24px; background: rgba(11,10,9,0.94); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(255,255,255,0.08); gap: 10px;">
+    <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0; min-width: 0;">
+      <img class="nav-logo-img" src="assets/LOGO_SQUARE.png" alt="Single Scena logo" style="height: 30px; width: 30px; object-fit: contain; border-radius: 4px; flex-shrink: 0; transition: height .25s ease, width .25s ease;">
+      <div class="brandname" style="font-family: 'Playfair Display', serif; font-size: 16px; letter-spacing: 1.5px; font-weight: 600; color: #efe9dd; white-space: nowrap;">SINGLE SCENA</div>
+    </div>
+    <div class="nav-links" style="display: flex; gap: 18px; font-size: 13px; letter-spacing: 0.4px; align-items: center; overflow: hidden;">
+      <a class="nav-link" href="#o-nas" style="color: #cfc8b8; white-space: nowrap;"><span class="i18n-pl">O NAS</span><span class="i18n-en">ABOUT</span></a>
+      <button type="button" onclick="App.openConcertModal()" class="nav-link" style="background: none; border: none; color: #cfc8b8; font-size: 13px; letter-spacing: 0.4px; padding: 0; font-weight: 400; font-family: inherit; white-space: nowrap;"><span class="i18n-pl">KONCERTY</span><span class="i18n-en">CONCERTS</span></button>
+      <a class="nav-link" href="#wynajem" style="color: #cfc8b8; white-space: nowrap;"><span class="i18n-pl">WYNAJEM</span><span class="i18n-en">VENUE RENTAL</span></a>
+      <button type="button" onclick="App.openMenuModal()" class="nav-link" style="background: none; border: none; color: #cfc8b8; font-size: 13px; letter-spacing: 0.4px; padding: 0; font-weight: 400; font-family: inherit; white-space: nowrap;"><span class="i18n-pl">MENU</span><span class="i18n-en">MENU</span></button>
+      <a class="nav-link" href="#galeria" style="color: #cfc8b8; white-space: nowrap;"><span class="i18n-pl">GALERIA</span><span class="i18n-en">GALLERY</span></a>
+      <a class="nav-link" href="#kontakt" style="color: #cfc8b8; white-space: nowrap;"><span class="i18n-pl">KONTAKT</span><span class="i18n-en">CONTACT</span></a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+      <div class="nav-icons-desktop" style="display: flex; align-items: center; gap: 8px;">
+      <button type="button" onclick="App.toggleLang()" class="lang-switch-btn" aria-label="Zmień język / Switch language">
+        <span data-if="isPL" style="display:contents">
+          <svg class="flag-icon" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><clipPath id="ssUkClipNav"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ssUkClipNav)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span>
+        </span>
+        <span data-if="isEN" style="display:none">
+          <svg class="flag-icon" viewBox="0 0 16 10" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="16" height="5" fill="#fff"/><rect y="5" width="16" height="5" fill="#dc143c"/></svg><span>PL</span>
+        </span>
+      </button>
+      <a class="icon-link" href="https://www.instagram.com/singlescena/" aria-label="Instagram" style="color: #cfc8b8; width: 28px; height: 28px; border: 1px solid rgba(255,255,255,0.18); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+      </a>
+      <a class="icon-link" href="https://www.facebook.com/SingleScenaMusicBar" aria-label="Facebook" style="color: #cfc8b8; width: 28px; height: 28px; border: 1px solid rgba(255,255,255,0.18); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06C2 17.08 5.66 21.23 10.44 22v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22C18.34 21.23 22 17.08 22 12.06z"/></svg>
+      </a>
+      <a class="icon-link" href="https://m.me/SingleScenaMusicBar" aria-label="Messenger" style="color: #cfc8b8; width: 28px; height: 28px; border: 1px solid rgba(255,255,255,0.18); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.15 2 11.25c0 2.9 1.44 5.49 3.69 7.19V22l3.37-1.85c.9.25 1.86.38 2.94.38 5.52 0 10-4.15 10-9.28C22 6.15 17.52 2 12 2zm1.01 12.49-2.55-2.72-4.98 2.72 5.48-5.82 2.61 2.72 4.91-2.72-5.47 5.82z"/></svg>
+      </a>
+      </div>
+      <button type="button" onclick="App.openGeneral()" class="btn-gold nav-cta" style="padding: 9px 18px; background: #d7ab5a; color: #0b0a09; font-weight: 600; font-size: 12px; letter-spacing: 0.8px; border-radius: 2px; border: none; white-space: nowrap; flex-shrink: 0;"><span class="i18n-pl">ZAREZERWUJ</span><span class="i18n-en">BOOK NOW</span></button>
+      <button type="button" onclick="App.toggleMobileMenu()" class="hamburger-btn" aria-label="Menu" style="background: none; border: 1px solid rgba(255,255,255,0.25); color: #efe9dd; width: 32px; height: 32px; border-radius: 3px; font-size: 15px; flex-shrink: 0;">☰</button>
+    </div>
+  </div>
+  <div style="height: 54px;"></div>
+
+  <span data-if="mobileMenuOpen" style="display:none">
+  <div class="mobile-menu-panel" style="display: flex; position: fixed; top: 54px; left: 0; right: 0; z-index: 29; background: #130f0c; border-bottom: 1px solid rgba(215,171,90,0.3); padding: 18px 28px 22px 28px; flex-direction: column; gap: 16px;">
+    <a href="#o-nas" onclick="App.closeMobileMenu()" style="color: #efe9dd; font-size: 15px;"><span class="i18n-pl">O nas</span><span class="i18n-en">About</span></a>
+    <button type="button" onclick="App.openConcertModal()" style="background: none; border: none; text-align: left; color: #efe9dd; font-size: 15px; padding: 0; font-family: inherit;"><span class="i18n-pl">Koncerty</span><span class="i18n-en">Concerts</span></button>
+    <a href="#wynajem" onclick="App.closeMobileMenu()" style="color: #efe9dd; font-size: 15px;"><span class="i18n-pl">Wynajem i eventy</span><span class="i18n-en">Venue rental</span></a>
+    <button type="button" onclick="App.openMenuModal()" style="background: none; border: none; text-align: left; color: #efe9dd; font-size: 15px; padding: 0; font-family: inherit;"><span class="i18n-pl">Menu</span><span class="i18n-en">Menu</span></button>
+    <a href="#galeria" onclick="App.closeMobileMenu()" style="color: #efe9dd; font-size: 15px;"><span class="i18n-pl">Galeria</span><span class="i18n-en">Gallery</span></a>
+    <a href="#kontakt" onclick="App.closeMobileMenu()" style="color: #efe9dd; font-size: 15px;"><span class="i18n-pl">Kontakt</span><span class="i18n-en">Contact</span></a>
+    <div style="margin-top: 4px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08);">
+      <button type="button" onclick="App.toggleLang()" class="lang-switch-btn" style="width: 100%; justify-content: center; padding: 10px 13px;" aria-label="Zmień język / Switch language">
+        <span data-if="isPL" style="display:contents">
+          <svg class="flag-icon" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><clipPath id="ssUkClipMobile"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ssUkClipMobile)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span>
+        </span>
+        <span data-if="isEN" style="display:none">
+          <svg class="flag-icon" viewBox="0 0 16 10" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="16" height="5" fill="#fff"/><rect y="5" width="16" height="5" fill="#dc143c"/></svg><span>PL</span>
+        </span>
+      </button>
+    </div>
+    <div class="mobile-panel-icons" style="align-items: center; gap: 12px; margin-top: 4px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08);">
+      <a href="https://www.instagram.com/singlescena/" aria-label="Instagram" style="color: #cfc8b8; width: 32px; height: 32px; border: 1px solid rgba(255,255,255,0.18); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+      </a>
+      <a href="https://www.facebook.com/SingleScenaMusicBar" aria-label="Facebook" style="color: #cfc8b8; width: 32px; height: 32px; border: 1px solid rgba(255,255,255,0.18); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06C2 17.08 5.66 21.23 10.44 22v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22C18.34 21.23 22 17.08 22 12.06z"/></svg>
+      </a>
+      <a href="https://m.me/SingleScenaMusicBar" aria-label="Messenger" style="color: #cfc8b8; width: 32px; height: 32px; border: 1px solid rgba(255,255,255,0.18); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.15 2 11.25c0 2.9 1.44 5.49 3.69 7.19V22l3.37-1.85c.9.25 1.86.38 2.94.38 5.52 0 10-4.15 10-9.28C22 6.15 17.52 2 12 2zm1.01 12.49-2.55-2.72-4.98 2.72 5.48-5.82 2.61 2.72 4.91-2.72-5.47 5.82z"/></svg>
+      </a>
+    </div>
+  </div>
+  </span>
+
+  <!-- HERO -->
+  <div class="hero-block" style="position: relative; min-height: 640px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 24px; background-image: linear-gradient(180deg, rgba(10,9,8,0.55) 0%, rgba(10,9,8,0.82) 65%, #0b0a09 100%), url('assets/QC1A6950.jpg'); background-size: cover; background-position: center 30%; background-attachment: fixed; border-bottom: 1px solid rgba(215,171,90,0.15);">
+    <div style="font-size: 13px; letter-spacing: 4px; color: #d7ab5a; margin-bottom: 20px;">MUSIC BAR · KRAKÓW</div>
+    <h1 style="font-family: 'Playfair Display', serif; font-size: 72px; font-weight: 600; margin: 0 0 20px 0; line-height: 1.05; color: #f5f1e6;">Single Scena</h1>
+    <p style="max-width: 620px; font-size: 18px; color: #e5ddc9; line-height: 1.6; margin: 0 0 16px 0;"><span class="i18n-pl">Muzyka na żywo w zabytkowych piwnicach krakowskiej kamienicy przy ul. św. Marka. Koktajle, whisky, piwo — od czwartku do niedzieli.</span><span class="i18n-en">Live music in the historic cellars of a Kraków Old Town building on św. Marka street. Cocktails, whisky, beer — Thursday to Sunday.</span></p>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #d7ab5a; margin-bottom: 36px;">
+      <span>★ <span class="i18n-pl">4,7</span><span class="i18n-en">4.7</span></span>
+      <span style="color: #8a8375;"><span class="i18n-pl">(775 opinii Google)</span><span class="i18n-en">(775 Google reviews)</span></span>
+      <span style="color: #8a8375;"><span class="i18n-pl">· 20–100 zł / os.</span><span class="i18n-en">· 20–100 PLN / person</span></span>
+    </div>
+    <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
+      <button type="button" onclick="App.openGeneral()" style="padding: 14px 32px; background: #d7ab5a; color: #0b0a09; font-weight: 600; font-size: 14px; letter-spacing: 1px; border-radius: 2px; border: none;" class="btn-gold"><span class="i18n-pl">ZAREZERWUJ STOLIK</span><span class="i18n-en">BOOK A TABLE</span></button>
+      <a href="#koncerty" style="padding: 14px 32px; border: 1px solid rgba(239,233,221,0.45); color: #efe9dd; font-weight: 500; font-size: 14px; letter-spacing: 1px; border-radius: 2px;" class="btn-outline"><span class="i18n-pl">ZOBACZ KONCERTY</span><span class="i18n-en">SEE CONCERTS</span></a>
+    </div>
+  </div>
+
+  <!-- O NAS -->
+  <div id="o-nas" class="section-pad onas-flex" style="padding: 100px 48px; max-width: 1100px; margin: 0 auto; display: flex; gap: 64px; flex-wrap: wrap; align-items: center;">
+    <div style="flex: 1 1 420px; min-width: 0;">
+      <div style="font-size: 13px; letter-spacing: 3px; color: #d7ab5a; margin-bottom: 14px;"><span class="i18n-pl">O NAS</span><span class="i18n-en">ABOUT US</span></div>
+      <h2 class="section-title" style="font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 600; margin: 0 0 20px 0; color: #f5f1e6;"><span class="i18n-pl">Klimat, którego nie znajdziesz nigdzie indziej</span><span class="i18n-en">An atmosphere you won&#39;t find anywhere else</span></h2>
+      <p style="color: #bdb5a2; line-height: 1.75; font-size: 16px; margin: 0 0 16px 0;"><span class="i18n-pl">Single Scena to music bar ukryty w odrestaurowanych piwnicach jednej z najstarszych kamienic krakowskiej Starówki, przy ul. św. Marka 21. Kamienne sklepienia, ciepłe światło i scena, na której od czwartku do niedzieli gra muzyka na żywo — jazzowe jam session w tygodniu, imprezy z DJ-em w weekendy.</span><span class="i18n-en">Single Scena is a music bar hidden in the restored cellars of one of the oldest buildings in Kraków's Old Town, at św. Marka 21. Stone vaults, warm light and a stage with live music from Thursday to Sunday — jazz jam sessions on weekdays, DJ parties on weekends.</span></p>
+      <p style="color: #bdb5a2; line-height: 1.75; font-size: 16px; margin: 0;"><span class="i18n-pl">W karcie koktajle autorskie, szeroki wybór whisky i piwa rzemieślniczego. To miejsce na kameralny wieczór, spotkanie ze znajomymi albo wyjątkową imprezę.</span><span class="i18n-en">The menu features signature cocktails, a wide selection of whisky and craft beer. A place for an intimate evening, a get-together with friends, or a special occasion.</span></p>
+    </div>
+    <div class="onas-photos" style="flex: 1 1 380px; min-width: 0;">
+      <div class="onas-col onas-col-a">
+        <img class="hoverlight" src="assets/IMG_6254.jpg" alt="Bar w Single Scena">
+        <img class="hoverlight" src="assets/koncert7-22.jpg" alt="Koncert w Single Scena">
+        <img class="hoverlight" src="assets/DSC_5173.jpg" alt="Wnętrze Single Scena">
+      </div>
+      <div class="onas-col onas-col-b">
+        <img class="hoverlight" src="assets/DSC_7082-4.jpg" alt="Koktajl w Single Scena">
+        <img class="hoverlight" src="assets/DSC_1420.jpg" alt="Drink w Single Scena">
+      </div>
+    </div>
+  </div>
+
+    <!-- KONCERTY -->
+  <div id="koncerty" class="section-pad" style="padding: 100px 48px; background: #110e0b; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 56px;">
+        <div style="font-size: 13px; letter-spacing: 3px; color: #d7ab5a; margin-bottom: 14px;"><span class="i18n-pl">NAJBLIŻSZY TYDZIEŃ</span><span class="i18n-en">COMING WEEK</span></div>
+        <h2 class="section-title" style="font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 600; margin: 0; color: #f5f1e6;"><span class="i18n-pl">Koncerty</span><span class="i18n-en">Concerts</span></h2>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 1px; background: rgba(255,255,255,0.08);">
+        <div class="card concert-teaser-row" style="display: flex; align-items: center; gap: 24px; padding: 18px 28px; background: #110e0b; flex-wrap: wrap; border: 1px solid transparent; transition: 0.2s;">
+          <div class="concert-daybox" style="width: 68px; text-align: center; flex-shrink: 0;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 22px; color: #d7ab5a; font-weight: 600;">01</div>
+            <div style="font-size: 11px; letter-spacing: 1px; color: #8a8375;"><span class="i18n-pl">WT</span><span class="i18n-en">TUE</span></div>
+          </div>
+          <div class="concert-titlewrap" style="flex: 1 1 220px; min-width: 0;">
+            <div class="concert-titletext" style="font-size: 16px; font-weight: 600; color: #f5f1e6;">Piano Night</div>
+            
+          </div>
+          <div class="concert-time" style="font-size: 13px; color: #8a8375; width: 110px; flex-shrink: 0;"><span class="i18n-pl">Start</span><span class="i18n-en">Starts at</span> 20:00</div>
+          <button type="button" onclick="App.openC01()" style="padding: 8px 20px; background: none; border: 1px solid rgba(215,171,90,0.4); color: #d7ab5a; font-size: 13px; border-radius: 2px;" class="req-btn concert-teaser-btn"><span class="btn-text-full"><span class="i18n-pl">Zarezerwuj stolik</span><span class="i18n-en">Book a table</span></span><span class="btn-text-short"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></span></button>
+        </div>
+        <div class="card concert-teaser-row" style="display: flex; align-items: center; gap: 24px; padding: 18px 28px; background: #110e0b; flex-wrap: wrap; border: 1px solid transparent; transition: 0.2s;">
+          <div class="concert-daybox" style="width: 68px; text-align: center; flex-shrink: 0;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 22px; color: #d7ab5a; font-weight: 600;">02</div>
+            <div style="font-size: 11px; letter-spacing: 1px; color: #8a8375;"><span class="i18n-pl">ŚR</span><span class="i18n-en">WED</span></div>
+          </div>
+          <div class="concert-titlewrap" style="flex: 1 1 220px; min-width: 0;">
+            <div class="concert-titletext" style="font-size: 16px; font-weight: 600; color: #f5f1e6;">Ania & Greg</div>
+            <div class="concert-genre" style="font-size: 13px; color: #8a8375; margin-top: 2px;">Pop & Soul Covers</div>
+          </div>
+          <div class="concert-time" style="font-size: 13px; color: #8a8375; width: 110px; flex-shrink: 0;"><span class="i18n-pl">Start</span><span class="i18n-en">Starts at</span> 21:00</div>
+          <button type="button" onclick="App.openC02()" style="padding: 8px 20px; background: none; border: 1px solid rgba(215,171,90,0.4); color: #d7ab5a; font-size: 13px; border-radius: 2px;" class="req-btn concert-teaser-btn"><span class="btn-text-full"><span class="i18n-pl">Zarezerwuj stolik</span><span class="i18n-en">Book a table</span></span><span class="btn-text-short"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></span></button>
+        </div>
+        <div class="card concert-teaser-row" style="display: flex; align-items: center; gap: 24px; padding: 18px 28px; background: #110e0b; flex-wrap: wrap; border: 1px solid transparent; transition: 0.2s;">
+          <div class="concert-daybox" style="width: 68px; text-align: center; flex-shrink: 0;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 22px; color: #d7ab5a; font-weight: 600;">03</div>
+            <div style="font-size: 11px; letter-spacing: 1px; color: #8a8375;"><span class="i18n-pl">CZW</span><span class="i18n-en">THU</span></div>
+          </div>
+          <div class="concert-titlewrap" style="flex: 1 1 220px; min-width: 0;">
+            <div class="concert-titletext" style="font-size: 16px; font-weight: 600; color: #f5f1e6;">Wróbel & Wacławska</div>
+            <div class="concert-genre" style="font-size: 13px; color: #8a8375; margin-top: 2px;">Pop & Rock Covers</div>
+          </div>
+          <div class="concert-time" style="font-size: 13px; color: #8a8375; width: 110px; flex-shrink: 0;"><span class="i18n-pl">Start</span><span class="i18n-en">Starts at</span> 21:00</div>
+          <button type="button" onclick="App.openC03()" style="padding: 8px 20px; background: none; border: 1px solid rgba(215,171,90,0.4); color: #d7ab5a; font-size: 13px; border-radius: 2px;" class="req-btn concert-teaser-btn"><span class="btn-text-full"><span class="i18n-pl">Zarezerwuj stolik</span><span class="i18n-en">Book a table</span></span><span class="btn-text-short"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></span></button>
+        </div>
+        <div class="card concert-teaser-row" style="display: flex; align-items: center; gap: 24px; padding: 18px 28px; background: #110e0b; flex-wrap: wrap; border: 1px solid transparent; transition: 0.2s;">
+          <div class="concert-daybox" style="width: 68px; text-align: center; flex-shrink: 0;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 22px; color: #d7ab5a; font-weight: 600;">04</div>
+            <div style="font-size: 11px; letter-spacing: 1px; color: #8a8375;"><span class="i18n-pl">PT</span><span class="i18n-en">FRI</span></div>
+          </div>
+          <div class="concert-titlewrap" style="flex: 1 1 220px; min-width: 0;">
+            <div class="concert-titletext" style="font-size: 16px; font-weight: 600; color: #f5f1e6;">Acoustic Freaks</div>
+            <div class="concert-genre" style="font-size: 13px; color: #8a8375; margin-top: 2px;">Pop & Rock Covers</div>
+          </div>
+          <div class="concert-time" style="font-size: 13px; color: #8a8375; width: 110px; flex-shrink: 0;"><span class="i18n-pl">Start</span><span class="i18n-en">Starts at</span> 21:00</div>
+          <button type="button" onclick="App.openC04()" style="padding: 8px 20px; background: none; border: 1px solid rgba(215,171,90,0.4); color: #d7ab5a; font-size: 13px; border-radius: 2px;" class="req-btn concert-teaser-btn"><span class="btn-text-full"><span class="i18n-pl">Zarezerwuj stolik</span><span class="i18n-en">Book a table</span></span><span class="btn-text-short"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></span></button>
+        </div>
+        <div class="card concert-teaser-row" style="display: flex; align-items: center; gap: 24px; padding: 18px 28px; background: #110e0b; flex-wrap: wrap; border: 1px solid transparent; transition: 0.2s;">
+          <div class="concert-daybox" style="width: 68px; text-align: center; flex-shrink: 0;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 22px; color: #d7ab5a; font-weight: 600;">05</div>
+            <div style="font-size: 11px; letter-spacing: 1px; color: #8a8375;"><span class="i18n-pl">SOB</span><span class="i18n-en">SAT</span></div>
+          </div>
+          <div class="concert-titlewrap" style="flex: 1 1 220px; min-width: 0;">
+            <div class="concert-titletext" style="font-size: 16px; font-weight: 600; color: #f5f1e6;">Sopra Band</div>
+            <div class="concert-genre" style="font-size: 13px; color: #8a8375; margin-top: 2px;">Pop & Rock Covers</div>
+          </div>
+          <div class="concert-time" style="font-size: 13px; color: #8a8375; width: 110px; flex-shrink: 0;"><span class="i18n-pl">Start</span><span class="i18n-en">Starts at</span> 21:00</div>
+          <button type="button" onclick="App.openC05()" style="padding: 8px 20px; background: none; border: 1px solid rgba(215,171,90,0.4); color: #d7ab5a; font-size: 13px; border-radius: 2px;" class="req-btn concert-teaser-btn"><span class="btn-text-full"><span class="i18n-pl">Zarezerwuj stolik</span><span class="i18n-en">Book a table</span></span><span class="btn-text-short"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></span></button>
+        </div>
+        <div class="card concert-teaser-row" style="display: flex; align-items: center; gap: 24px; padding: 18px 28px; background: #110e0b; flex-wrap: wrap; border: 1px solid transparent; transition: 0.2s;">
+          <div class="concert-daybox" style="width: 68px; text-align: center; flex-shrink: 0;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 22px; color: #d7ab5a; font-weight: 600;">06</div>
+            <div style="font-size: 11px; letter-spacing: 1px; color: #8a8375;"><span class="i18n-pl">ND</span><span class="i18n-en">SUN</span></div>
+          </div>
+          <div class="concert-titlewrap" style="flex: 1 1 220px; min-width: 0;">
+            <div class="concert-titletext" style="font-size: 16px; font-weight: 600; color: #f5f1e6;">Pair A Soul</div>
+            <div class="concert-genre" style="font-size: 13px; color: #8a8375; margin-top: 2px;">Pop & Soul Covers</div>
+          </div>
+          <div class="concert-time" style="font-size: 13px; color: #8a8375; width: 110px; flex-shrink: 0;"><span class="i18n-pl">Start</span><span class="i18n-en">Starts at</span> 21:00</div>
+          <button type="button" onclick="App.openC06()" style="padding: 8px 20px; background: none; border: 1px solid rgba(215,171,90,0.4); color: #d7ab5a; font-size: 13px; border-radius: 2px;" class="req-btn concert-teaser-btn"><span class="btn-text-full"><span class="i18n-pl">Zarezerwuj stolik</span><span class="i18n-en">Book a table</span></span><span class="btn-text-short"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></span></button>
+        </div>
+        <div class="card concert-teaser-row" style="display: flex; align-items: center; gap: 24px; padding: 18px 28px; background: #110e0b; flex-wrap: wrap; border: 1px solid transparent; transition: 0.2s;">
+          <div class="concert-daybox" style="width: 68px; text-align: center; flex-shrink: 0;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 22px; color: #d7ab5a; font-weight: 600;">07</div>
+            <div style="font-size: 11px; letter-spacing: 1px; color: #8a8375;"><span class="i18n-pl">PON</span><span class="i18n-en">MON</span></div>
+          </div>
+          <div class="concert-titlewrap" style="flex: 1 1 220px; min-width: 0;">
+            <div class="concert-titletext" style="font-size: 16px; font-weight: 600; color: #f5f1e6;">Piano Night</div>
+            
+          </div>
+          <div class="concert-time" style="font-size: 13px; color: #8a8375; width: 110px; flex-shrink: 0;"><span class="i18n-pl">Start</span><span class="i18n-en">Starts at</span> 20:00</div>
+          <button type="button" onclick="App.openC07()" style="padding: 8px 20px; background: none; border: 1px solid rgba(215,171,90,0.4); color: #d7ab5a; font-size: 13px; border-radius: 2px;" class="req-btn concert-teaser-btn"><span class="btn-text-full"><span class="i18n-pl">Zarezerwuj stolik</span><span class="i18n-en">Book a table</span></span><span class="btn-text-short"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></span></button>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 32px;">
+        <button type="button" onclick="App.openConcertModal()" style="padding: 12px 28px; background: none; border: 1px solid rgba(215,171,90,0.4); color: #d7ab5a; font-size: 13px; letter-spacing: 1px; border-radius: 2px;" class="req-btn"><span class="i18n-pl">ZOBACZ CAŁY GRUDZIEŃ ↓</span><span class="i18n-en">SEE ALL OF DECEMBER ↓</span></button>
+      </div>
+      <p style="text-align: center; color: #6b655a; font-size: 13px; margin-top: 28px;"><span class="i18n-pl">* prawdziwy grafik z plakatu "Live Events — December" na Instagramie @singlescena — docelowo wypełniany przez panel administracyjny</span><span class="i18n-en">* real schedule from the "Live Events — December" poster on Instagram @singlescena — to be filled in via the admin panel in production</span></p>
+    </div>
+  </div>
+
+  <!-- WYNAJEM -->
+  <div id="wynajem" class="section-pad" style="padding: 100px 48px; max-width: 1100px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 56px;">
+      <div style="font-size: 13px; letter-spacing: 3px; color: #d7ab5a; margin-bottom: 14px;"><span class="i18n-pl">WYNAJEM LOKALU</span><span class="i18n-en">VENUE RENTAL</span></div>
+      <h2 class="section-title" style="font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 600; margin: 0; color: #f5f1e6;"><span class="i18n-pl">Wynajem i prywatne eventy</span><span class="i18n-en">Venue Rental &amp; Private Events</span></h2>
+      <p style="max-width: 560px; margin: 16px auto 0 auto; color: #8a8375; font-size: 14px; line-height: 1.6;"><span class="i18n-pl">Single Scena można wynająć na prywatne wydarzenie — poniżej przykładowe okazje.</span><span class="i18n-en">Single Scena can be rented for private events — a few example occasions below.</span></p>
+    </div>
+    <div class="menu-grid-3" style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px;">
+      <div class="card" style="padding: 32px 26px; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; transition: 0.2s; display: flex; flex-direction: column;">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; margin: 0 0 12px 0; color: #f5f1e6;"><span class="i18n-pl">Urodziny</span><span class="i18n-en">Birthday</span></h3>
+        <p style="color: #8a8375; font-size: 14px; line-height: 1.6; margin: 0 0 20px 0; flex: 1;"><span class="i18n-pl">Kameralna przestrzeń dla Twojej grupy, własny stolik i menu dopasowane do okazji.</span><span class="i18n-en">An intimate space for your group, your own table and a menu tailored to the occasion.</span></p>
+        <button type="button" onclick="App.openRentBirthday()" style="padding: 10px 20px; background: none; border: 1px solid rgba(215,171,90,0.4); color: #d7ab5a; font-size: 13px; border-radius: 2px; align-self: center;" class="req-btn"><span class="i18n-pl">Wyślij zapytanie</span><span class="i18n-en">Send inquiry</span></button>
+      </div>
+      <div class="card" style="padding: 32px 26px; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; transition: 0.2s; display: flex; flex-direction: column;">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; margin: 0 0 12px 0; color: #f5f1e6;"><span class="i18n-pl">Imprezy firmowe</span><span class="i18n-en">Corporate Events</span></h3>
+        <p style="color: #8a8375; font-size: 14px; line-height: 1.6; margin: 0 0 20px 0; flex: 1;"><span class="i18n-pl">Integracja zespołu w klimatycznym wnętrzu, z muzyką na żywo lub bez.</span><span class="i18n-en">Team get-togethers in an atmospheric interior, with or without live music.</span></p>
+        <button type="button" onclick="App.openRentCorporate()" style="padding: 10px 20px; background: none; border: 1px solid rgba(215,171,90,0.4); color: #d7ab5a; font-size: 13px; border-radius: 2px; align-self: center;" class="req-btn"><span class="i18n-pl">Wyślij zapytanie</span><span class="i18n-en">Send inquiry</span></button>
+      </div>
+      <div class="card" style="padding: 32px 26px; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; transition: 0.2s; display: flex; flex-direction: column;">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; margin: 0 0 12px 0; color: #f5f1e6;"><span class="i18n-pl">Wynajem całości</span><span class="i18n-en">Full Venue Rental</span></h3>
+        <p style="color: #8a8375; font-size: 14px; line-height: 1.6; margin: 0 0 20px 0; flex: 1;"><span class="i18n-pl">Cały lokal wyłącznie dla Ciebie i Twoich gości — wieczory prywatne i premiery.</span><span class="i18n-en">The whole venue exclusively for you and your guests — private evenings and premieres.</span></p>
+        <button type="button" onclick="App.openRentFull()" style="padding: 10px 20px; background: none; border: 1px solid rgba(215,171,90,0.4); color: #d7ab5a; font-size: 13px; border-radius: 2px; align-self: center;" class="req-btn"><span class="i18n-pl">Wyślij zapytanie</span><span class="i18n-en">Send inquiry</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <div id="menu" class="section-pad" style="padding: 100px 48px; max-width: 1100px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 20px;">
+      <div style="font-size: 13px; letter-spacing: 3px; color: #d7ab5a; margin-bottom: 14px;"><span class="i18n-pl">CO U NAS PIJE SIĘ NAJLEPIEJ</span><span class="i18n-en">WHAT WE POUR BEST</span></div>
+      <h2 class="section-title" style="font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 600; margin: 0; color: #f5f1e6;">Menu</h2>
+    </div>
+    <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+      <div style="padding: 6px 16px; border: 1px solid rgba(215,171,90,0.35); border-radius: 20px; color: #d7ab5a; font-size: 12px; letter-spacing: 0.5px;">★ <span class="i18n-pl">Polecane: Mojito</span><span class="i18n-en">Recommended: Mojito</span></div>
+      <div style="padding: 6px 16px; border: 1px solid rgba(215,171,90,0.35); border-radius: 20px; color: #d7ab5a; font-size: 12px; letter-spacing: 0.5px;">★ <span class="i18n-pl">Polecane: Brandy Crusta</span><span class="i18n-en">Recommended: Brandy Crusta</span></div>
+    </div>
+    <div class="menu-grid-3" style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 40px; margin-top: 36px;">
+      <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 1px; color: #d7ab5a; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(215,171,90,0.3);"><span class="i18n-pl">KOKTAJLE AUTORSKIE</span><span class="i18n-en">SIGNATURE COCKTAILS</span></h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Smooth Criminal</span><span style="color: #8a8375;">44 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">John Passion</span><span style="color: #8a8375;">44 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Elvis On Toast</span><span style="color: #8a8375;">44 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Blackcurrant Beret</span><span style="color: #8a8375;">44 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Smooth Operator</span><span style="color: #8a8375;">44 zł</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 1px; color: #d7ab5a; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(215,171,90,0.3);"><span class="i18n-pl">PIWO BECZKOWE</span><span class="i18n-en">DRAUGHT BEER</span></h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Guinness 0,5</span><span style="color: #8a8375;">32 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Brooklyn IPA 0,3/0,5</span><span style="color: #8a8375;">22 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Cider (Semi-Sweet) 0,3/0,5</span><span style="color: #8a8375;">18 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Okocim Wheat 0,3/0,5</span><span style="color: #8a8375;">18 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Okocim Lager 0,3/0,5</span><span style="color: #8a8375;">17 zł</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 1px; color: #d7ab5a; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(215,171,90,0.3);"><span class="i18n-pl">PRZEKĄSKI</span><span class="i18n-en">BAR SNACKS</span></h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Nachos</span><span style="color: #8a8375;">28 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;"><span class="i18n-pl">Chipsy / orzeszki / precelki</span><span class="i18n-en">Chips / Nuts / Pretzels</span></span><span style="color: #8a8375;">13 zł</span></div>
+        </div>
+        <p style="color: #6b655a; font-size: 12px; line-height: 1.6; margin-top: 20px;"><span class="i18n-pl">+ shoty, mocktaile, klasyki, spritze, grzańce, wina i napoje bezalkoholowe — pełna karta w lokalu.</span><span class="i18n-en">+ shots, mocktails, classics, spritzers, hot drinks, wine and soft drinks — full menu in the venue.</span></p>
+      </div>
+    </div>
+    <span data-if="menuExpanded" style="display:none">
+    <div class="menu-grid-3" style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 40px; margin-top: 40px;">
+      <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 1px; color: #d7ab5a; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(215,171,90,0.3);">SHOTS</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Lemon Funk</span><span style="color: #8a8375;">48 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Tango Mango</span><span style="color: #8a8375;">48 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Green Tune</span><span style="color: #8a8375;">48 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Simply Red</span><span style="color: #8a8375;">48 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Banana Beat</span><span style="color: #8a8375;">48 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Berry Hook</span><span style="color: #8a8375;">48 zł</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 1px; color: #d7ab5a; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(215,171,90,0.3);">MOCKTAILS</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Mojito Virgin</span><span style="color: #8a8375;">32 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Planty Collins</span><span style="color: #8a8375;">32 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Crimson Groove</span><span style="color: #8a8375;">34 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Pina Colada Virgin</span><span style="color: #8a8375;">36 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Bitter Beefeater</span><span style="color: #8a8375;">34 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Don't Regret</span><span style="color: #8a8375;">35 zł</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 1px; color: #d7ab5a; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(215,171,90,0.3);">CHOOSE YOUR SOUR</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Classic Whisky Sour</span><span style="color: #8a8375;">38 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Amaretto Sour</span><span style="color: #8a8375;">42 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Jäger Sour</span><span style="color: #8a8375;">44 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">New York Sour</span><span style="color: #8a8375;">42 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Bison Sour</span><span style="color: #8a8375;">44 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Banana Sour</span><span style="color: #8a8375;">44 zł</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 1px; color: #d7ab5a; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(215,171,90,0.3);">CLASSIC COCKTAILS</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Mojito</span><span style="color: #8a8375;">42 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Cosmopolitan</span><span style="color: #8a8375;">40 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Sex On The Beach</span><span style="color: #8a8375;">42 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Espresso Martini</span><span style="color: #8a8375;">44 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Old Fashioned</span><span style="color: #8a8375;">39 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Negroni</span><span style="color: #8a8375;">40 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Jasmine</span><span style="color: #8a8375;">40 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Dark And Stormy</span><span style="color: #8a8375;">42 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Lynchburg Lemonade</span><span style="color: #8a8375;">40 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Bloody Mary</span><span style="color: #8a8375;">44 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Tom Collins</span><span style="color: #8a8375;">36 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Pornstar Martini</span><span style="color: #8a8375;">44 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Long Island Ice Tea</span><span style="color: #8a8375;">48 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Margarita</span><span style="color: #8a8375;">38 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Old Cuban</span><span style="color: #8a8375;">42 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Polish Mule</span><span style="color: #8a8375;">38 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Mai Tai</span><span style="color: #8a8375;">44 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Paloma</span><span style="color: #8a8375;">40 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Frozen Strawberry Daiquiri</span><span style="color: #8a8375;">48 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Bramble</span><span style="color: #8a8375;">39 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Pina Colada</span><span style="color: #8a8375;">28 zł</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 1px; color: #d7ab5a; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(215,171,90,0.3);">SPRITZERS</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Sarti Spritz</span><span style="color: #8a8375;">38 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Limoncello Spritz</span><span style="color: #8a8375;">38 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Hugo Spritz</span><span style="color: #8a8375;">38 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Lillet Rosé Spritz</span><span style="color: #8a8375;">38 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Campari Spritz</span><span style="color: #8a8375;">38 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Aperol Spritz</span><span style="color: #8a8375;">38 zł</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 1px; color: #d7ab5a; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(215,171,90,0.3);">HOT DRINKS</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Espresso</span><span style="color: #8a8375;">12 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Americano</span><span style="color: #8a8375;">14 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Irish Coffee</span><span style="color: #8a8375;">30 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Tea</span><span style="color: #8a8375;">16 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Cappuccino</span><span style="color: #8a8375;">16 zł</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 1px; color: #d7ab5a; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(215,171,90,0.3);">SOFT DRINKS</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Franklin&Sons Ginger Beer</span><span style="color: #8a8375;">16 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Franklin&Sons Grapefruit Soda</span><span style="color: #8a8375;">16 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Franklin&Sons Tonic Water</span><span style="color: #8a8375;">16 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;"><span class="i18n-pl">Woda butelkowana 0,5 l</span><span class="i18n-en">Bottled Water 0.5 l</span></span><span style="color: #8a8375;">13 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Energy Drink</span><span style="color: #8a8375;">16 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Pepsi / 7up / Tonic 0,2 l</span><span style="color: #8a8375;">13 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;"><span class="i18n-pl">Sok 0,2 l</span><span class="i18n-en">Juice 0.2 l</span></span><span style="color: #8a8375;">14 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;"><span class="i18n-pl">Sok pomidorowy 0,2 l</span><span class="i18n-en">Tomato Juice 0.2 l</span></span><span style="color: #8a8375;">16 zł</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 1px; color: #d7ab5a; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(215,171,90,0.3);"><span class="i18n-pl">PIWO BUTELKOWE</span><span class="i18n-en">BOTTLED BEER</span></h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Grimbergen Double Ambrée 0,33</span><span style="color: #8a8375;">22 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Carlsberg 0,5</span><span style="color: #8a8375;">22 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Okocim Porter 0,5</span><span style="color: #8a8375;">27 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Kasztelan 0,5</span><span style="color: #8a8375;">19 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Okocim Wheat 0,5</span><span style="color: #8a8375;">20 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Cider 0,33 (Semi-Dry)</span><span style="color: #8a8375;">18 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;"><span class="i18n-pl">Piwo bezalkoholowe 0,5</span><span class="i18n-en">Non-Alcoholic Beer 0.5</span></span><span style="color: #8a8375;">19 zł</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 1px; color: #d7ab5a; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(215,171,90,0.3);"><span class="i18n-pl">WINO</span><span class="i18n-en">WINE</span></h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Prosecco</span><span style="color: #8a8375;">18 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Rose</span><span style="color: #8a8375;">35 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Porto (100 ml)</span><span style="color: #8a8375;">26 zł</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Champagne Brut</span><span style="color: #8a8375;">300 zł</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 1px; color: #d7ab5a; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 1px solid rgba(215,171,90,0.3);"><span class="i18n-pl">INNE</span><span class="i18n-en">OTHERS</span></h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="color: #efe9dd;">Pina Colada / Grande</span><span style="color: #8a8375;">48 zł</span></div>
+        </div>
+      </div>
+    </div>
+    </span>
+    <div style="text-align: center; margin-top: 36px;">
+      <button type="button" onclick="App.toggleMenuExpanded()" style="padding: 12px 28px; background: none; border: 1px solid rgba(215,171,90,0.4); color: #d7ab5a; font-size: 13px; letter-spacing: 1px; border-radius: 2px;" class="req-btn"><span class="js-menuExpandLabel"></span></button>
+    </div>
+    <p style="text-align: center; color: #6b655a; font-size: 13px; margin-top: 28px;"><span class="i18n-pl">* prawdziwe pozycje i ceny z wizytówki Google Single Scena Music Bar</span><span class="i18n-en">* real items and prices from the Single Scena Music Bar Google listing</span></p>
+  </div>
+
+  <!-- GALERIA -->
+  <div id="galeria" class="section-pad" style="padding: 100px 48px; background: #110e0b; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 32px;">
+        <div style="font-size: 13px; letter-spacing: 3px; color: #d7ab5a; margin-bottom: 14px;"><span class="i18n-pl">GALERIA</span><span class="i18n-en">GALLERY</span></div>
+        <h2 class="section-title" style="font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 600; margin: 0; color: #f5f1e6;"><span class="i18n-pl">Zajrzyj do środka</span><span class="i18n-en">Take a look inside</span></h2>
+      </div>
+      <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 32px; flex-wrap: wrap;">
+        <button type="button" onclick="App.showKoncerty()" style="padding: 10px 22px; background: none; border: 1px solid rgba(215,171,90,0.35); color: #d7ab5a; font-size: 13px; letter-spacing: 1px; border-radius: 20px;" class="req-btn"><span class="i18n-pl">KONCERTY</span><span class="i18n-en">CONCERTS</span></button>
+        <button type="button" onclick="App.showWnetrze()" style="padding: 10px 22px; background: none; border: 1px solid rgba(215,171,90,0.35); color: #d7ab5a; font-size: 13px; letter-spacing: 1px; border-radius: 20px;" class="req-btn"><span class="i18n-pl">WNĘTRZE</span><span class="i18n-en">INTERIOR</span></button>
+        <button type="button" onclick="App.showDrinki()" style="padding: 10px 22px; background: none; border: 1px solid rgba(215,171,90,0.35); color: #d7ab5a; font-size: 13px; letter-spacing: 1px; border-radius: 20px;" class="req-btn"><span class="i18n-pl">DRINKI</span><span class="i18n-en">DRINKS</span></button>
+        <button type="button" onclick="App.showImprezy()" style="padding: 10px 22px; background: none; border: 1px solid rgba(215,171,90,0.35); color: #d7ab5a; font-size: 13px; letter-spacing: 1px; border-radius: 20px;" class="req-btn"><span class="i18n-pl">IMPREZY</span><span class="i18n-en">EVENTS</span></button>
+      </div>
+      <span data-if="isKoncerty" style="display:contents">
+        <div class="flex-gallery">
+          <img class="lb-thumb" src="assets/DSC_6286.jpg" alt="Single Scena" onclick="App.lb0()">
+          <img class="lb-thumb" src="assets/DSC_7112-1.jpg" alt="Single Scena" onclick="App.lb1()">
+          <img class="lb-thumb" src="assets/koncert7-22.jpg" alt="Single Scena" onclick="App.lb2()">
+          <img class="lb-thumb" src="assets/IG_koncert1.jpg" alt="Single Scena" onclick="App.lb3()">
+          <span data-if="galleryExpanded" style="display:none">
+          <img class="lb-thumb" src="assets/IG_koncert2.jpg" alt="Single Scena" onclick="App.lb4()">
+          </span>
+        </div>
+      </span>
+      <span data-if="isWnetrze" style="display:none">
+        <div class="flex-gallery">
+          <img class="lb-thumb" src="assets/IMG_6254.jpg" alt="Single Scena" onclick="App.lb0()">
+          <img class="lb-thumb" src="assets/DSC_6331-1.jpg" alt="Single Scena" onclick="App.lb1()">
+          <img class="lb-thumb" src="assets/IMG_6251.jpg" alt="Single Scena" onclick="App.lb2()">
+          <img class="lb-thumb" src="assets/QC1A6910.jpg" alt="Single Scena" onclick="App.lb3()">
+          <span data-if="galleryExpanded" style="display:none">
+          <img class="lb-thumb" src="assets/DSC_5353-1.jpg" alt="Single Scena" onclick="App.lb4()">
+          <img class="lb-thumb" src="assets/DSC_6365.jpg" alt="Single Scena" onclick="App.lb5()">
+          <img class="lb-thumb" src="assets/QC1A6990.jpg" alt="Single Scena" onclick="App.lb6()">
+          </span>
+        </div>
+      </span>
+      <span data-if="isDrinki" style="display:none">
+        <div class="flex-gallery">
+          <img class="lb-thumb" src="assets/DSC_6425.jpg" alt="Single Scena" onclick="App.lb0()">
+          <img class="lb-thumb" src="assets/DSC_7077.jpg" alt="Single Scena" onclick="App.lb1()">
+          <img class="lb-thumb" src="assets/DSC_1420.jpg" alt="Single Scena" onclick="App.lb2()">
+          <img class="lb-thumb" src="assets/DSC_5372-1.jpg" alt="Single Scena" onclick="App.lb3()">
+          <span data-if="galleryExpanded" style="display:none">
+          <img class="lb-thumb" src="assets/DSC_6345-1.jpg" alt="Single Scena" onclick="App.lb4()">
+          <img class="lb-thumb" src="assets/DSC_6346.jpg" alt="Single Scena" onclick="App.lb5()">
+          <img class="lb-thumb" src="assets/DSC_7082-4.jpg" alt="Single Scena" onclick="App.lb6()">
+          </span>
+        </div>
+      </span>
+      <span data-if="isImprezy" style="display:none">
+        <div class="flex-gallery">
+          <img class="lb-thumb" src="assets/DSC_7026-1.jpg" alt="Single Scena" onclick="App.lb0()">
+          <img class="lb-thumb" src="assets/DSC_7174.jpg" alt="Single Scena" onclick="App.lb1()">
+          <img class="lb-thumb" src="assets/DSC_7182.jpg" alt="Single Scena" onclick="App.lb2()">
+          <img class="lb-thumb" src="assets/koncert7-27.jpg" alt="Single Scena" onclick="App.lb3()">
+          <span data-if="galleryExpanded" style="display:none">
+          <img class="lb-thumb" src="assets/single5.jpg" alt="Single Scena" onclick="App.lb4()">
+          <img class="lb-thumb" src="assets/single7-1.jpg" alt="Single Scena" onclick="App.lb5()">
+          </span>
+        </div>
+      </span>
+      <div style="text-align: center; margin-top: 24px;">
+        <button type="button" onclick="App.toggleGalleryExpanded()" style="padding: 10px 24px; background: none; border: 1px solid rgba(215,171,90,0.4); color: #d7ab5a; font-size: 13px; letter-spacing: 1px; border-radius: 2px;" class="req-btn"><span class="js-galleryExpandLabel"></span></button>
+      </div>
+      <p style="text-align: center; color: #6b655a; font-size: 13px; margin-top: 24px;"><span class="i18n-pl">* zdjęcia z oficjalnej galerii singlescena.pl oraz Instagrama @singlescena, pogrupowane tematycznie</span><span class="i18n-en">* photos from the official singlescena.pl gallery and Instagram @singlescena, grouped by theme</span></p>
+    </div>
+  </div>
+
+  <!-- KONTAKT -->
+  <div id="kontakt" class="section-pad" style="padding: 100px 48px; max-width: 1100px; margin: 0 auto;">
+    <div style="display: flex; gap: 64px; flex-wrap: wrap;">
+      <div style="flex: 1 1 320px; min-width: 0;">
+        <div style="font-size: 13px; letter-spacing: 3px; color: #d7ab5a; margin-bottom: 14px;"><span class="i18n-pl">KONTAKT</span><span class="i18n-en">CONTACT</span></div>
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 600; margin: 0 0 24px 0; color: #f5f1e6;"><span class="i18n-pl">Odwiedź nas</span><span class="i18n-en">Visit us</span></h2>
+        <div style="display: flex; flex-direction: column; gap: 14px; color: #bdb5a2; font-size: 15px; line-height: 1.6;">
+          <div><span style="color: #d7ab5a;"><span class="i18n-pl">Adres:</span><span class="i18n-en">Address:</span></span> ul. św. Marka 21, Stare Miasto, 31-020 Kraków</div>
+          <div><span style="color: #d7ab5a;"><span class="i18n-pl">Telefon:</span><span class="i18n-en">Phone:</span></span> +48 574 012 103</div>
+          <div><span style="color: #d7ab5a;">E-mail:</span> bar@singlescena.pl</div>
+          <div><span style="color: #d7ab5a;"><span class="i18n-pl">Godziny:</span><span class="i18n-en">Hours:</span></span> <span class="i18n-pl">pon–czw i nd 13:00–01:00 · pt 13:00–03:00 · sob 12:00–03:00</span><span class="i18n-en">Mon–Thu &amp; Sun 13:00–01:00 · Fri 13:00–03:00 · Sat 12:00–03:00</span></div>
+        </div>
+        <div style="margin-top: 28px; width: 100%; aspect-ratio: 16/9; background: linear-gradient(160deg, #1d1810, #0c0a08); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #6b655a; font-size: 13px;"><span class="i18n-pl">mapa / Google Maps — ul. św. Marka 21</span><span class="i18n-en">map / Google Maps — ul. św. Marka 21</span></div>
+      </div>
+
+      <div style="flex: 1 1 420px; min-width: 0; background: #110e0b; border: 1px solid rgba(215,171,90,0.25); border-radius: 6px; padding: 36px;">
+        <span data-if="bottomFormSubmitted" style="display:none">
+          <div style="text-align: center; padding: 30px 0;">
+            <div style="font-size: 40px; margin-bottom: 16px;">✓</div>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; margin: 0 0 10px 0; color: #f5f1e6;"><span class="i18n-pl">Dziękujemy!</span><span class="i18n-en">Thank you!</span></h3>
+            <p style="color: #8a8375; font-size: 14px; line-height: 1.6; margin: 0 0 24px 0;"><span class="i18n-pl">Twoje zapytanie o rezerwację zostało wysłane. Potwierdzimy je telefonicznie lub mailowo.</span><span class="i18n-en">Your reservation request has been sent. We will confirm it by phone or email.</span></p>
+            <button type="button" onclick="App.resetBottomForm()" style="padding: 12px 28px; background: #d7ab5a; color: #0b0a09; font-weight: 600; font-size: 13px; letter-spacing: 1px; border: none; border-radius: 3px;" class="btn-gold"><span class="i18n-pl">WYŚLIJ KOLEJNE</span><span class="i18n-en">SEND ANOTHER</span></button>
+          </div>
+        </span>
+        <span data-if="bottomFormNotSubmitted" style="display:contents">
+        <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; margin: 0 0 6px 0; color: #f5f1e6;"><span class="i18n-pl">Zarezerwuj stolik</span><span class="i18n-en">Book a table</span></h3>
+        <p style="color: #8a8375; font-size: 14px; line-height: 1.6; margin: 0 0 20px 0;"><span class="i18n-pl">Wypełnij formularz — nasz zespół potwierdzi rezerwację telefonicznie lub mailowo, bez zaliczek.</span><span class="i18n-en">Fill out the form — our team will confirm the reservation by phone or email, no deposit required.</span></p>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <select style="padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+            <option data-ph="phReservType"></option>
+            <option data-ph="phTable"></option>
+            <option data-ph="phGroup"></option>
+            <option data-ph="phSpecialOccasion"></option>
+            <option data-ph="phFullVenue"></option>
+          </select>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <input type="text" placeholder="" data-ph="phFullName" style="flex: 1 1 180px; min-width: 0; padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+            <input type="tel" placeholder="" data-ph="phPhone" style="flex: 1 1 140px; min-width: 0; padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+          </div>
+          <input type="email" placeholder="" data-ph="phEmail" style="padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <input type="date" style="flex: 1 1 140px; min-width: 0; padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+            <input type="time" style="flex: 1 1 110px; min-width: 0; padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+            <input type="number" placeholder="" data-ph="phGuests" style="flex: 1 1 110px; min-width: 0; padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+          </div>
+          <textarea placeholder="" data-ph="phMoreInfo" rows="3" style="padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px; resize: vertical;"></textarea>
+          <label style="display: flex; align-items: flex-start; gap: 8px; color: #8a8375; font-size: 12px; line-height: 1.5;">
+            <input type="checkbox" style="margin-top: 2px;">
+            <span><span class="i18n-pl">Wyrażam zgodę na kontakt w sprawie rezerwacji zgodnie z Polityką Prywatności.</span><span class="i18n-en">I consent to being contacted about this reservation in accordance with the Privacy Policy.</span></span>
+          </label>
+          <button type="button" onclick="App.submitBottomForm()" style="margin-top: 6px; padding: 14px; background: #d7ab5a; color: #0b0a09; font-weight: 600; font-size: 14px; letter-spacing: 1px; border: none; border-radius: 3px;" class="btn-gold"><span class="i18n-pl">WYŚLIJ REZERWACJĘ</span><span class="i18n-en">SEND RESERVATION</span></button>
+        </div>
+        </div>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="padding: 40px 48px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; color: #6b655a; font-size: 13px; align-items: center;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <img src="assets/LOGO_SQUARE.png" alt="Single Scena logo" style="height: 26px; width: 26px; object-fit: contain; border-radius: 4px;">
+      <div style="font-family: 'Playfair Display', serif; color: #8a8375; letter-spacing: 1px;">SINGLE SCENA</div>
+    </div>
+    <div>© 2026 Single Scena Music Bar · Kraków</div>
+    <div style="display: flex; gap: 14px; align-items: center;">
+      <a class="icon-link" href="https://www.instagram.com/singlescena/" aria-label="Instagram" style="color: #8a8375; width: 30px; height: 30px; border: 1px solid rgba(255,255,255,0.18); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+      </a>
+      <a class="icon-link" href="https://www.facebook.com/SingleScenaMusicBar" aria-label="Facebook" style="color: #8a8375; width: 30px; height: 30px; border: 1px solid rgba(255,255,255,0.18); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06C2 17.08 5.66 21.23 10.44 22v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22C18.34 21.23 22 17.08 22 12.06z"/></svg>
+      </a>
+      <a class="icon-link" href="https://m.me/SingleScenaMusicBar" aria-label="Messenger" style="color: #8a8375; width: 30px; height: 30px; border: 1px solid rgba(255,255,255,0.18); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.15 2 11.25c0 2.9 1.44 5.49 3.69 7.19V22l3.37-1.85c.9.25 1.86.38 2.94.38 5.52 0 10-4.15 10-9.28C22 6.15 17.52 2 12 2zm1.01 12.49-2.55-2.72-4.98 2.72 5.48-5.82 2.61 2.72 4.91-2.72-5.47 5.82z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- MODAL: PEŁNY KALENDARZ KONCERTÓW -->
+  <span data-if="concertModalOpen" style="display:none">
+  <div style="position: fixed; inset: 0; z-index: 50; background: rgba(8,7,6,0.82); display: flex; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #130f0c; border: 1px solid rgba(215,171,90,0.3); border-radius: 4px; max-width: 760px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 28px 28px 24px 28px; position: relative;">
+      <button type="button" onclick="App.closeConcertModal()" aria-label="Zamknij" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: #8a8375; font-size: 22px; line-height: 1;">×</button>
+      <div style="text-align: center; margin-bottom: 20px;">
+        <div style="font-size: 12px; letter-spacing: 3px; color: #d7ab5a; margin-bottom: 8px;"><span class="i18n-pl">GRUDZIEŃ 2026 — PEŁNY GRAFIK</span><span class="i18n-en">DECEMBER 2026 — FULL SCHEDULE</span></div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; margin: 0; color: #f5f1e6;"><span class="i18n-pl">Koncerty w Single Scena</span><span class="i18n-en">Concerts at Single Scena</span></h3>
+      </div>
+      <div class="concert-compact-cols" style="column-count: 2; column-gap: 28px;">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">01</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">WT</span><span class="i18n-en">TUE</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Piano Night</span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">20:00</span>
+        <button type="button" onclick="App.openC01()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">02</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">ŚR</span><span class="i18n-en">WED</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Ania & Greg <span style="color:#8a8375;">— Pop & Soul Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC02()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">03</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">CZW</span><span class="i18n-en">THU</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Wróbel & Wacławska <span style="color:#8a8375;">— Pop & Rock Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC03()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">04</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">PT</span><span class="i18n-en">FRI</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Acoustic Freaks <span style="color:#8a8375;">— Pop & Rock Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC04()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">05</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">SOB</span><span class="i18n-en">SAT</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Sopra Band <span style="color:#8a8375;">— Pop & Rock Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC05()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">06</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">ND</span><span class="i18n-en">SUN</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Pair A Soul <span style="color:#8a8375;">— Pop & Soul Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC06()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">07</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">PON</span><span class="i18n-en">MON</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Piano Night</span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">20:00</span>
+        <button type="button" onclick="App.openC07()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">08</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">WT</span><span class="i18n-en">TUE</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Piano Night</span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">20:00</span>
+        <button type="button" onclick="App.openC08()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">09</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">ŚR</span><span class="i18n-en">WED</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Negroni <span style="color:#8a8375;">— Pop & Soul Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC09()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">10</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">CZW</span><span class="i18n-en">THU</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Krzysztof Płonka <span style="color:#8a8375;">— Pop & Rock Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC10()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">11</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">PT</span><span class="i18n-en">FRI</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Burek & Spóła <span style="color:#8a8375;">— Pop & Rock Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC11()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">12</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">SOB</span><span class="i18n-en">SAT</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">My We Dwie <span style="color:#8a8375;">— Pop & Rock Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC12()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">13</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">ND</span><span class="i18n-en">SUN</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Salia Duoband <span style="color:#8a8375;">— Pop & Soul Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC13()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">14</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">PON</span><span class="i18n-en">MON</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Piano Night</span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">20:00</span>
+        <button type="button" onclick="App.openC14()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">15</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">WT</span><span class="i18n-en">TUE</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Piano Night</span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">20:00</span>
+        <button type="button" onclick="App.openC15()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">16</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">ŚR</span><span class="i18n-en">WED</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Negroni <span style="color:#8a8375;">— Pop & Soul Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC16()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">17</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">CZW</span><span class="i18n-en">THU</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Sopra Duet <span style="color:#8a8375;">— Pop & Rock Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC17()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">18</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">PT</span><span class="i18n-en">FRI</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Pair A Soul Band <span style="color:#8a8375;">— Pop & Soul Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC18()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">19</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">SOB</span><span class="i18n-en">SAT</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Acoustic Freaks <span style="color:#8a8375;">— Pop & Rock Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC19()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">20</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">ND</span><span class="i18n-en">SUN</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Krzysztof Płonka <span style="color:#8a8375;">— Pop & Rock Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC20()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">21</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">PON</span><span class="i18n-en">MON</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Piano Night</span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">20:00</span>
+        <button type="button" onclick="App.openC21()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">22</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">WT</span><span class="i18n-en">TUE</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Piano Night</span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">20:00</span>
+        <button type="button" onclick="App.openC22()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">23</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">ŚR</span><span class="i18n-en">WED</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Negroni <span style="color:#8a8375;">— Pop & Soul Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC23()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">24</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">CZW</span><span class="i18n-en">THU</span></span>
+        <span style="flex: 1; min-width: 0; color: #6b655a; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span class="i18n-pl">Nieczynne (Wigilia)</span><span class="i18n-en">Closed (Christmas Eve)</span></span>
+        <span class="concert-row-time" style="width:70px; flex-shrink:0;"></span>
+        <span style="width:76px; flex-shrink:0;"></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">25</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">PT</span><span class="i18n-en">FRI</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Krzysztof Płonka <span style="color:#8a8375;">— Pop & Rock Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC25()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">26</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">SOB</span><span class="i18n-en">SAT</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Burek & Kozikowski <span style="color:#8a8375;">— Pop & Rock Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC26()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">27</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">ND</span><span class="i18n-en">SUN</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Pair A Soul <span style="color:#8a8375;">— Pop & Soul Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC27()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">28</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">PON</span><span class="i18n-en">MON</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Piano Night</span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">20:00</span>
+        <button type="button" onclick="App.openC28()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">29</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">WT</span><span class="i18n-en">TUE</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Piano Night</span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">20:00</span>
+        <button type="button" onclick="App.openC29()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">30</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">ŚR</span><span class="i18n-en">WED</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Negroni <span style="color:#8a8375;">— Pop & Soul Covers</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC30()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+        <span style="font-weight: 600; color: #d7ab5a; font-size: 13px; width: 22px; flex-shrink: 0;">31</span>
+        <span style="color: #8a8375; font-size: 10px; width: 26px; flex-shrink: 0;"><span class="i18n-pl">CZW</span><span class="i18n-en">THU</span></span>
+        <span style="flex: 1; min-width: 0; color: #efe9dd; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Ada & Magister — Sylwester <span style="color:#8a8375;">— New Year's Eve Party</span></span>
+        <span class="concert-row-time" style="color:#8a8375; font-size:11px; flex-shrink:0; width:70px;">21:00</span>
+        <button type="button" onclick="App.openC31()" style="padding:4px 10px; background:none; border:1px solid rgba(215,171,90,0.4); color:#d7ab5a; font-size:11px; border-radius:2px; flex-shrink:0; white-space:nowrap;" class="req-btn"><span class="i18n-pl">Rezerwuj</span><span class="i18n-en">Book</span></button>
+      </div>
+      </div>
+      <p style="text-align: center; color: #6b655a; font-size: 12px; margin-top: 18px;"><span class="i18n-pl">* prawdziwy grafik z plakatu "Live Events — December" na Instagramie @singlescena — docelowo wypełniany przez panel administracyjny</span><span class="i18n-en">* real schedule from the "Live Events — December" poster on Instagram @singlescena — to be filled in via the admin panel in production</span></p>
+    </div>
+  </div>
+  </span>
+
+  <!-- MODAL: PEŁNE MENU -->
+  <span data-if="menuModalOpen" style="display:none">
+  <div style="position: fixed; inset: 0; z-index: 50; background: rgba(8,7,6,0.82); display: flex; align-items: center; justify-content: center; padding: 16px;">
+    <div style="background: #130f0c; border: 1px solid rgba(215,171,90,0.3); border-radius: 4px; width: min(920px, 94vw); height: min(780px, 90vh); display: flex; flex-direction: column; padding: 24px 26px 20px 26px; position: relative;">
+      <button type="button" onclick="App.closeMenuModal()" aria-label="Zamknij" style="position: absolute; top: 14px; right: 16px; background: none; border: none; color: #8a8375; font-size: 22px; line-height: 1;">×</button>
+      <div style="text-align: center; margin-bottom: 14px; flex-shrink: 0;">
+        <div style="font-size: 11px; letter-spacing: 3px; color: #d7ab5a; margin-bottom: 6px;"><span class="i18n-pl">PEŁNE MENU</span><span class="i18n-en">FULL MENU</span></div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; margin: 0; color: #f5f1e6;">Single Scena</h3>
+      </div>
+      <div class="menu-tabs" style="flex-shrink: 0;">
+        <button type="button" onclick="App.showMenuOurCocktails()" data-tab="OurCocktails" class="menu-tab-btn" style="padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(215,171,90,0.3); background: transparent; color: #d7ab5a; font-size: 11px; letter-spacing: 0.3px;">Our Cocktails</button>
+        <button type="button" onclick="App.showMenuShots()" data-tab="Shots" class="menu-tab-btn" style="padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(215,171,90,0.3); background: transparent; color: #d7ab5a; font-size: 11px; letter-spacing: 0.3px;">Shots</button>
+        <button type="button" onclick="App.showMenuMocktails()" data-tab="Mocktails" class="menu-tab-btn" style="padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(215,171,90,0.3); background: transparent; color: #d7ab5a; font-size: 11px; letter-spacing: 0.3px;">Mocktails</button>
+        <button type="button" onclick="App.showMenuChooseYourSour()" data-tab="ChooseYourSour" class="menu-tab-btn" style="padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(215,171,90,0.3); background: transparent; color: #d7ab5a; font-size: 11px; letter-spacing: 0.3px;">Choose Your Sour</button>
+        <button type="button" onclick="App.showMenuClassicCocktails()" data-tab="ClassicCocktails" class="menu-tab-btn" style="padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(215,171,90,0.3); background: transparent; color: #d7ab5a; font-size: 11px; letter-spacing: 0.3px;">Classic Cocktails</button>
+        <button type="button" onclick="App.showMenuSpritzers()" data-tab="Spritzers" class="menu-tab-btn" style="padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(215,171,90,0.3); background: transparent; color: #d7ab5a; font-size: 11px; letter-spacing: 0.3px;">Spritzers</button>
+        <button type="button" onclick="App.showMenuHotDrinks()" data-tab="HotDrinks" class="menu-tab-btn" style="padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(215,171,90,0.3); background: transparent; color: #d7ab5a; font-size: 11px; letter-spacing: 0.3px;">Hot Drinks</button>
+        <button type="button" onclick="App.showMenuSoftDrinks()" data-tab="SoftDrinks" class="menu-tab-btn" style="padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(215,171,90,0.3); background: transparent; color: #d7ab5a; font-size: 11px; letter-spacing: 0.3px;">Soft Drinks</button>
+        <button type="button" onclick="App.showMenuDraughtBeer()" data-tab="DraughtBeer" class="menu-tab-btn" style="padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(215,171,90,0.3); background: transparent; color: #d7ab5a; font-size: 11px; letter-spacing: 0.3px;">Draught Beer</button>
+        <button type="button" onclick="App.showMenuBottledBeer()" data-tab="BottledBeer" class="menu-tab-btn" style="padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(215,171,90,0.3); background: transparent; color: #d7ab5a; font-size: 11px; letter-spacing: 0.3px;">Bottled Beer</button>
+        <button type="button" onclick="App.showMenuWine()" data-tab="Wine" class="menu-tab-btn" style="padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(215,171,90,0.3); background: transparent; color: #d7ab5a; font-size: 11px; letter-spacing: 0.3px;">Wine</button>
+        <button type="button" onclick="App.showMenuBarSnacks()" data-tab="BarSnacks" class="menu-tab-btn" style="padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(215,171,90,0.3); background: transparent; color: #d7ab5a; font-size: 11px; letter-spacing: 0.3px;">Bar Snacks</button>
+        <button type="button" onclick="App.showMenuOthers()" data-tab="Others" class="menu-tab-btn" style="padding: 6px 12px; border-radius: 16px; border: 1px solid rgba(215,171,90,0.3); background: transparent; color: #d7ab5a; font-size: 11px; letter-spacing: 0.3px;">Others</button>
+      </div>
+      <div class="menu-content-area" style="flex: 1; min-height: 0; margin-top: 12px; padding-right: 6px;">
+        <span data-if="isMenuOurCocktails" style="display:contents">
+          <div class="menu-items-cols">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Smooth Criminal</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">44 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">John Passion</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">44 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Elvis On Toast</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">44 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Blackcurrant Beret</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">44 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Smooth Operator</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">44 zł</span>
+            </div>
+          </div>
+        </span>
+        <span data-if="isMenuShots" style="display:none">
+          <div class="menu-items-cols">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Lemon Funk</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">48 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Tango Mango</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">48 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Green Tune</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">48 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Simply Red</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">48 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Banana Beat</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">48 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Berry Hook</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">48 zł</span>
+            </div>
+          </div>
+        </span>
+        <span data-if="isMenuMocktails" style="display:none">
+          <div class="menu-items-cols">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Mojito Virgin</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">32 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Planty Collins</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">32 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Crimson Groove</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">34 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Pina Colada Virgin</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">36 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Bitter Beefeater</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">34 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Don't Regret</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">35 zł</span>
+            </div>
+          </div>
+        </span>
+        <span data-if="isMenuChooseYourSour" style="display:none">
+          <div class="menu-items-cols">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Classic Whisky Sour</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Chivas 12, lemon, sugar, egg white, angostura bitters</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">38 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Amaretto Sour</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Disaronno, lemon, sugar, egg white, angostura & orange bitters, jim beam</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">42 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Jäger Sour</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Jägermeister, lemon, sugar, egg white, angostura bitters</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">44 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">New York Sour</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Wild turkey 101, lemon, sugar, egg white, angostura bitters, red wine</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">42 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Bison Sour</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Żubrówka bison grass, cointreau, lemon, elderflower syrup, egg white, orange bitters</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">44 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Banana Sour</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Havana 3, banana liqueur, lemon, sugar, egg white, orange bitters</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">44 zł</span>
+            </div>
+          </div>
+        </span>
+        <span data-if="isMenuClassicCocktails" style="display:none">
+          <div class="menu-items-cols">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Mojito</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Havana 3, lime, mint, brown sugar, soda</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">42 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Cosmopolitan</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Lemon infused ostoya, triple sec, cranberry juice, lime</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">40 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Sex On The Beach</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Ostoya, peachtree, orange juice, cranberry juice</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">42 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Espresso Martini</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Vanilla infused ostoya, kahlua, espresso</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">44 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Old Fashioned</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Jim beam, brown sugar, angostura bitters</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">39 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Negroni</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Beefeater, campari, martini rubino</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">40 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Jasmine</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Beefeater, campari, cointreau, lemon</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">40 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Dark And Stormy</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Havana 7, angostura bitters, lime, Franklin&Sons ginger beer</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">42 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Lynchburg Lemonade</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Jack Daniel's, triple sec, lemon, sugar, lemonade</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">40 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Bloody Mary</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Spicy infused wyborowa, tomato juice, lemon, olive juice, worcestershire sauce, tabasco, pepper, salt</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">44 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Tom Collins</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Beefeater, lemon, sugar, soda</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">36 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Pornstar Martini</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Vanilla infused ostoya, passion fruit puree, passoa, vanilla syrup, prosecco</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">44 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Long Island Ice Tea</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Ostoya, Havana 3, Beefeater, triple sec, Jose Cuervo silver, lemon, pepsi</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">48 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Margarita</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Jose Cuervo silver, triple sec, lime</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">38 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Old Cuban</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Havana 7, lime, brown sugar syrup, mint, prosecco</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">42 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Polish Mule</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Żubrówka bison grass, lime, Franklin&Sons ginger beer</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">38 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Mai Tai</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Havana 3, Havana 7, triple sec, orgeat, lemon, sugar</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">44 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Paloma</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Jose Cuervo silver, lime, salt, Franklin&Sons grapefruit soda</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">40 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Frozen Strawberry Daiquiri</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Havana 3, strawberries, lemon, sugar</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">48 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Bramble</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Beefeater, crème de mûre, lemon, sugar</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">39 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Pina Colada</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">28 zł</span>
+            </div>
+          </div>
+        </span>
+        <span data-if="isMenuSpritzers" style="display:none">
+          <div class="menu-items-cols">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Sarti Spritz</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Sarti, prosecco, soda</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">38 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Limoncello Spritz</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Limoncello, prosecco, soda</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">38 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Hugo Spritz</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Elderflower liqueur, prosecco, soda, mint, lime</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">38 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Lillet Rosé Spritz</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Lillet rosé, prosecco, soda</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">38 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Campari Spritz</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Campari, prosecco, soda</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">38 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Aperol Spritz</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Aperol, prosecco, soda</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">38 zł</span>
+            </div>
+          </div>
+        </span>
+        <span data-if="isMenuHotDrinks" style="display:none">
+          <div class="menu-items-cols">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Espresso</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">12 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Americano</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">14 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Irish Coffee</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Jameson, brown sugar, americano, cream</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">30 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Tea</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">16 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Cappuccino</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">16 zł</span>
+            </div>
+          </div>
+        </span>
+        <span data-if="isMenuSoftDrinks" style="display:none">
+          <div class="menu-items-cols">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Franklin&Sons Ginger Beer</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">16 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Franklin&Sons Grapefruit Soda</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">16 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Franklin&Sons Premium Tonic Water</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Indian, light, black olives & rosemary, rhubarb & hibiscus</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">16 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;"><span class="i18n-pl">Woda butelkowana 0,5 l</span><span class="i18n-en">Bottled Water 0.5 l</span></span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">13 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Energy Drink</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">16 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Pepsi / 7up / Tonic 0,2 l</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">13 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;"><span class="i18n-pl">Sok 0,2 l</span><span class="i18n-en">Juice 0.2 l</span></span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">14 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;"><span class="i18n-pl">Sok pomidorowy 0,2 l</span><span class="i18n-en">Tomato Juice 0.2 l</span></span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">16 zł</span>
+            </div>
+          </div>
+        </span>
+        <span data-if="isMenuDraughtBeer" style="display:none">
+          <div class="menu-items-cols">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Guinness 0,5</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">32 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Brooklyn IPA 0,3 / 0,5</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">22 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Cider (Semi-Sweet) 0,3 / 0,5</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">18 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Okocim Wheat 0,3 / 0,5</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">18 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Okocim Lager 0,3 / 0,5</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">17 zł</span>
+            </div>
+          </div>
+        </span>
+        <span data-if="isMenuBottledBeer" style="display:none">
+          <div class="menu-items-cols">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Grimbergen Double Ambrée 0,33</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">22 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Carlsberg 0,5</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">22 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Okocim Porter 0,5</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">27 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Kasztelan 0,5</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">19 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Okocim Wheat 0,5</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">20 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Cider 0,33 (Semi-Dry)</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">18 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;"><span class="i18n-pl">Piwo bezalkoholowe 0,5</span><span class="i18n-en">Non-Alcoholic Beer 0.5</span></span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">19 zł</span>
+            </div>
+          </div>
+        </span>
+        <span data-if="isMenuWine" style="display:none">
+          <div class="menu-items-cols">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Prosecco</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">18 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Rose</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">35 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Porto (100 ml)</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">26 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Champagne Brut</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">300 zł</span>
+            </div>
+          </div>
+        </span>
+        <span data-if="isMenuBarSnacks" style="display:none">
+          <div class="menu-items-cols">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Nachos</span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">28 zł</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;"><span class="i18n-pl">Chipsy / orzeszki / precelki</span><span class="i18n-en">Chips / Nuts / Pretzels</span></span></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">13 zł</span>
+            </div>
+          </div>
+        </span>
+        <span data-if="isMenuOthers" style="display:none">
+          <div class="menu-items-cols">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); break-inside: avoid;">
+              <div style="min-width: 0;"><span style="color: #efe9dd; font-size: 13px;">Pina Colada / Grande</span><div style="color: #8a8375; font-size: 12px; margin-top: 2px;">Havana 3, malibu, pineapple, cream of coconut</div></div>
+              <span style="color: #d7ab5a; font-size: 12px; flex-shrink: 0; white-space: nowrap;">48 zł</span>
+            </div>
+          </div>
+        </span>
+      </div>
+      <p style="text-align: center; color: #6b655a; font-size: 11px; margin: 10px 0 0 0; flex-shrink: 0;"><span class="i18n-pl">* prawdziwe pozycje i ceny z wizytówki Google Single Scena Music Bar</span><span class="i18n-en">* real items and prices from the Single Scena Music Bar Google listing</span></p>
+    </div>
+  </div>
+  </span>
+
+  <!-- MODAL: PEŁNY FORMULARZ REZERWACJI -->
+  <span data-if="modalOpen" style="display:none">
+    <div style="position: fixed; inset: 0; z-index: 50; background: rgba(6,5,4,0.78); display: flex; align-items: center; justify-content: center; padding: 20px;">
+      <div style="width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: #130f0c; border: 1px solid rgba(215,171,90,0.35); border-radius: 8px; padding: 36px; position: relative;">
+        <button type="button" onclick="App.close()" aria-label="Zamknij" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: #8a8375; font-size: 20px; line-height: 1; padding: 4px;">✕</button>
+        <span data-if="formSubmitted" style="display:none">
+          <div style="text-align: center; padding: 20px 0;">
+            <div style="font-size: 40px; margin-bottom: 16px;">✓</div>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; margin: 0 0 10px 0; color: #f5f1e6;"><span class="i18n-pl">Dziękujemy!</span><span class="i18n-en">Thank you!</span></h3>
+            <p style="color: #8a8375; font-size: 14px; line-height: 1.6; margin: 0 0 24px 0;"><span class="i18n-pl">Twoje zapytanie o rezerwację</span><span class="i18n-en">Your reservation request</span><span class="js-modalLabel"></span><span class="i18n-pl"> zostało wysłane. Potwierdzimy je telefonicznie lub mailowo.</span><span class="i18n-en"> has been sent. We will confirm it by phone or email.</span></p>
+            <button type="button" onclick="App.close()" style="padding: 12px 28px; background: #d7ab5a; color: #0b0a09; font-weight: 600; font-size: 13px; letter-spacing: 1px; border: none; border-radius: 3px;" class="btn-gold"><span class="i18n-pl">ZAMKNIJ</span><span class="i18n-en">CLOSE</span></button>
+          </div>
+        </span>
+        <span data-if="formNotSubmitted" style="display:contents">
+        <div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; margin: 0 0 6px 0; color: #f5f1e6;"><span class="i18n-pl">Rezerwacja stolika</span><span class="i18n-en">Table reservation</span><span class="js-modalLabel"></span></h3>
+        <p style="color: #8a8375; font-size: 13px; margin: 0 0 24px 0;"><span class="i18n-pl">Wypełnij formularz — nasz zespół potwierdzi rezerwację telefonicznie lub mailowo.</span><span class="i18n-en">Fill out the form — our team will confirm the reservation by phone or email.</span></p>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <select style="padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+            <option data-ph="phReservType"></option>
+            <option data-ph="phTable"></option>
+            <option data-ph="phGroup"></option>
+            <option data-ph="phSpecialOccasion"></option>
+            <option data-ph="phFullVenue"></option>
+          </select>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <input type="text" placeholder="" data-ph="phFullName" style="flex: 1 1 180px; min-width: 0; padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+            <input type="tel" placeholder="" data-ph="phPhone" style="flex: 1 1 140px; min-width: 0; padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+          </div>
+          <input type="email" placeholder="" data-ph="phEmail" style="padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <input type="date" style="flex: 1 1 140px; min-width: 0; padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+            <input type="time" style="flex: 1 1 110px; min-width: 0; padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+            <input type="number" placeholder="" data-ph="phGuests" style="flex: 1 1 110px; min-width: 0; padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px;">
+          </div>
+          <textarea placeholder="" data-ph="phMoreInfo" rows="3" style="padding: 12px 14px; background: #0b0a09; border: 1px solid rgba(255,255,255,0.15); color: #efe9dd; border-radius: 3px; font-size: 14px; resize: vertical;"></textarea>
+          <label style="display: flex; align-items: flex-start; gap: 8px; color: #8a8375; font-size: 12px; line-height: 1.5;">
+            <input type="checkbox" style="margin-top: 2px;">
+            <span><span class="i18n-pl">Wyrażam zgodę na kontakt w sprawie rezerwacji zgodnie z Polityką Prywatności.</span><span class="i18n-en">I consent to being contacted about this reservation in accordance with the Privacy Policy.</span></span>
+          </label>
+          <button type="button" onclick="App.submitForm()" style="margin-top: 6px; padding: 14px; background: #d7ab5a; color: #0b0a09; font-weight: 600; font-size: 14px; letter-spacing: 1px; border: none; border-radius: 3px;" class="btn-gold"><span class="i18n-pl">WYŚLIJ REZERWACJĘ</span><span class="i18n-en">SEND RESERVATION</span></button>
+        </div>
+        </div>
+        </span>
+      </div>
+    </div>
+  </span>
+
+  <!-- LIGHTBOX: PODGLĄD ZDJĘĆ Z GALERII -->
+  <span data-if="lightboxOpen" style="display:none">
+  <div style="position: fixed; inset: 0; z-index: 60; background: rgba(5,4,3,0.94); display: flex; align-items: center; justify-content: center; padding: 16px;">
+    <button type="button" onclick="App.closeLightbox()" aria-label="Zamknij" style="position: absolute; top: 16px; right: 16px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.2); color: #efe9dd; font-size: 20px; line-height: 1; width: 38px; height: 38px; border-radius: 50%; z-index: 2;">×</button>
+    <button type="button" onclick="App.prevLightbox()" aria-label="Poprzednie zdjęcie" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.25); color: #efe9dd; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; z-index: 2;">‹</button>
+    <img id="lightbox-img" src="" alt="Single Scena" onclick="App.nextLightbox()" style="max-width: 100%; max-height: 80vh; object-fit: contain; border-radius: 4px; cursor: pointer;">
+    <button type="button" onclick="App.nextLightbox()" aria-label="Następne zdjęcie" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.25); color: #efe9dd; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; z-index: 2;">›</button>
+    <div style="position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #cfc8b8; font-size: 12px; letter-spacing: 1px;"><span class="js-lightboxCounter"></span> · <span class="i18n-pl">stuknij zdjęcie, aby zobaczyć kolejne</span><span class="i18n-en">tap the photo to see the next one</span></div>
+  </div>
+  </span>
+
+</div>
+
+<script>
+(function () {
+  var GALLERY = {
+    koncerty: ["DSC_6286.jpg", "DSC_7112-1.jpg", "koncert7-22.jpg", "IG_koncert1.jpg", "IG_koncert2.jpg"],
+    wnetrze: ["IMG_6254.jpg", "DSC_6331-1.jpg", "IMG_6251.jpg", "QC1A6910.jpg", "DSC_5353-1.jpg", "DSC_6365.jpg", "QC1A6990.jpg"],
+    drinki: ["DSC_6425.jpg", "DSC_7077.jpg", "DSC_1420.jpg", "DSC_5372-1.jpg", "DSC_6345-1.jpg", "DSC_6346.jpg", "DSC_7082-4.jpg"],
+    imprezy: ["DSC_7026-1.jpg", "DSC_7174.jpg", "DSC_7182.jpg", "koncert7-27.jpg", "single5.jpg", "single7-1.jpg"]
+  };
+
+  var MENU_TABS = ["OurCocktails","Shots","Mocktails","ChooseYourSour","ClassicCocktails","Spritzers",
+    "HotDrinks","SoftDrinks","DraughtBeer","BottledBeer","Wine","BarSnacks","Others"];
+
+  var CONCERTS = {
+    C01:" — Piano Night, 01.12", C02:" — Ania & Greg, 02.12", C03:" — Wróbel & Wacławska, 03.12",
+    C04:" — Acoustic Freaks, 04.12", C05:" — Sopra Band, 05.12", C06:" — Pair A Soul, 06.12",
+    C07:" — Piano Night, 07.12", C08:" — Piano Night, 08.12", C09:" — Negroni, 09.12",
+    C10:" — Krzysztof Płonka, 10.12", C11:" — Burek & Spóła, 11.12", C12:" — My We Dwie, 12.12",
+    C13:" — Salia Duoband, 13.12", C14:" — Piano Night, 14.12", C15:" — Piano Night, 15.12",
+    C16:" — Negroni, 16.12", C17:" — Sopra Duet, 17.12", C18:" — Pair A Soul Band, 18.12",
+    C19:" — Acoustic Freaks, 19.12", C20:" — Krzysztof Płonka, 20.12", C21:" — Piano Night, 21.12",
+    C22:" — Piano Night, 22.12", C23:" — Negroni, 23.12", C25:" — Krzysztof Płonka, 25.12",
+    C26:" — Burek & Kozikowski, 26.12", C27:" — Pair A Soul, 27.12", C28:" — Piano Night, 28.12",
+    C29:" — Piano Night, 29.12", C30:" — Negroni, 30.12", C31:" — Ada & Magister — Sylwester, 31.12"
+  };
+
+  var PH = {
+    phReservType:   { pl: "Rodzaj rezerwacji", en: "Reservation type" },
+    phTable:        { pl: "Stolik", en: "Table" },
+    phGroup:        { pl: "Grupa", en: "Group" },
+    phSpecialOccasion: { pl: "Impreza okolicznościowa", en: "Special occasion" },
+    phFullVenue:    { pl: "Wynajem całości", en: "Full venue rental" },
+    phFullName:     { pl: "Imię i nazwisko *", en: "Full name *" },
+    phPhone:        { pl: "Telefon *", en: "Phone *" },
+    phEmail:        { pl: "E-mail", en: "Email" },
+    phGuests:       { pl: "Liczba osób", en: "Number of guests" },
+    phMoreInfo:     { pl: "Dodatkowe informacje (np. urodziny, impreza firmowa, alergie)", en: "Additional info (e.g. birthday, corporate event, allergies)" }
+  };
+
+  var state = {
+    lang: "pl",
+    modalOpen: false, modalLabel: "", formSubmitted: false,
+    bottomFormSubmitted: false,
+    concertModalOpen: false, menuModalOpen: false, mobileMenuOpen: false,
+    menuExpanded: false, galleryExpanded: false,
+    galleryTab: "koncerty", menuTab: "OurCocktails",
+    lightboxOpen: false, lightboxImages: [], lightboxIndex: 0
+  };
+
+  function setState(patch) { Object.assign(state, patch); render(); }
+
+  function getCurrentGalleryImages() {
+    var full = GALLERY[state.galleryTab || "koncerty"] || [];
+    return state.galleryExpanded ? full : full.slice(0, 4);
+  }
+
+  var App = {
+    open: function (label) { setState({ modalOpen: true, modalLabel: label || "", formSubmitted: false, concertModalOpen: false, menuModalOpen: false, mobileMenuOpen: false }); },
+    openGeneral: function () { App.open(""); },
+    close: function () { setState({ modalOpen: false, formSubmitted: false }); },
+    submitForm: function () { setState({ formSubmitted: true }); },
+    submitBottomForm: function () { setState({ bottomFormSubmitted: true }); },
+    resetBottomForm: function () { setState({ bottomFormSubmitted: false }); },
+    openRentBirthday: function () { App.open(state.lang === "en" ? " — Birthday" : " — Urodziny"); },
+    openRentCorporate: function () { App.open(state.lang === "en" ? " — Corporate Event" : " — Impreza firmowa"); },
+    openRentFull: function () { App.open(state.lang === "en" ? " — Full Venue Rental" : " — Wynajem całości"); },
+    openConcertModal: function () { setState({ concertModalOpen: true, menuModalOpen: false, modalOpen: false, mobileMenuOpen: false }); },
+    closeConcertModal: function () { setState({ concertModalOpen: false }); },
+    openMenuModal: function () { setState({ menuModalOpen: true, concertModalOpen: false, modalOpen: false, mobileMenuOpen: false }); },
+    closeMenuModal: function () { setState({ menuModalOpen: false }); },
+    toggleMobileMenu: function () { setState({ mobileMenuOpen: !state.mobileMenuOpen }); },
+    closeMobileMenu: function () { setState({ mobileMenuOpen: false }); },
+    showKoncerty: function () { setState({ galleryTab: "koncerty", galleryExpanded: false }); },
+    showWnetrze: function () { setState({ galleryTab: "wnetrze", galleryExpanded: false }); },
+    showDrinki: function () { setState({ galleryTab: "drinki", galleryExpanded: false }); },
+    showImprezy: function () { setState({ galleryTab: "imprezy", galleryExpanded: false }); },
+    toggleGalleryExpanded: function () { setState({ galleryExpanded: !state.galleryExpanded }); },
+    openLightboxAt: function (i) { setState({ lightboxOpen: true, lightboxImages: getCurrentGalleryImages(), lightboxIndex: i }); },
+    lb0: function () { App.openLightboxAt(0); }, lb1: function () { App.openLightboxAt(1); },
+    lb2: function () { App.openLightboxAt(2); }, lb3: function () { App.openLightboxAt(3); },
+    lb4: function () { App.openLightboxAt(4); }, lb5: function () { App.openLightboxAt(5); },
+    lb6: function () { App.openLightboxAt(6); },
+    nextLightbox: function () {
+      var imgs = state.lightboxImages || [];
+      if (!imgs.length) return;
+      setState({ lightboxIndex: (state.lightboxIndex + 1) % imgs.length });
+    },
+    prevLightbox: function () {
+      var imgs = state.lightboxImages || [];
+      if (!imgs.length) return;
+      setState({ lightboxIndex: (state.lightboxIndex - 1 + imgs.length) % imgs.length });
+    },
+    closeLightbox: function () { setState({ lightboxOpen: false }); },
+    toggleMenuExpanded: function () { setState({ menuExpanded: !state.menuExpanded }); },
+    toggleLang: function () { setState({ lang: state.lang === "en" ? "pl" : "en" }); }
+  };
+
+  MENU_TABS.forEach(function (name) {
+    App["showMenu" + name] = function () { setState({ menuTab: name }); };
+  });
+  Object.keys(CONCERTS).forEach(function (key) {
+    App["open" + key] = function () { App.open(CONCERTS[key]); };
+  });
+
+  function boolAttr(key) {
+    var lang = state.lang === "en" ? "en" : "pl";
+    var isEN = lang === "en";
+    switch (key) {
+      case "isPL": return !isEN;
+      case "isEN": return isEN;
+      case "modalOpen": return !!state.modalOpen;
+      case "formSubmitted": return !!state.formSubmitted;
+      case "formNotSubmitted": return !state.formSubmitted;
+      case "bottomFormSubmitted": return !!state.bottomFormSubmitted;
+      case "bottomFormNotSubmitted": return !state.bottomFormSubmitted;
+      case "menuExpanded": return !!state.menuExpanded;
+      case "galleryExpanded": return !!state.galleryExpanded;
+      case "lightboxOpen": return !!state.lightboxOpen;
+      case "concertModalOpen": return !!state.concertModalOpen;
+      case "menuModalOpen": return !!state.menuModalOpen;
+      case "mobileMenuOpen": return !!state.mobileMenuOpen;
+      case "isKoncerty": return (state.galleryTab || "koncerty") === "koncerty";
+      case "isWnetrze": return state.galleryTab === "wnetrze";
+      case "isDrinki": return state.galleryTab === "drinki";
+      case "isImprezy": return state.galleryTab === "imprezy";
+    }
+    if (key.indexOf("isMenu") === 0) {
+      var tab = key.slice(6);
+      return (state.menuTab || "OurCocktails") === tab;
+    }
+    return false;
+  }
+
+  function render() {
+    var lang = state.lang === "en" ? "en" : "pl";
+    var root = document.getElementById("site-root");
+    if (root) root.className = lang === "en" ? "lang-en" : "";
+
+    document.querySelectorAll("[data-if]").forEach(function (el) {
+      var on = boolAttr(el.getAttribute("data-if"));
+      el.style.display = on ? "contents" : "none";
+    });
+
+    document.querySelectorAll("[data-tab]").forEach(function (el) {
+      var active = el.getAttribute("data-tab") === state.menuTab;
+      el.classList.toggle("active", active);
+    });
+
+    document.querySelectorAll(".js-modalLabel").forEach(function (el) { el.textContent = state.modalLabel || ""; });
+
+    var menuLbl = state.menuExpanded ? (lang === "en" ? "COLLAPSE MENU ↑" : "ZWIŃ MENU ↑") : (lang === "en" ? "SEE FULL MENU ↓" : "ZOBACZ PEŁNE MENU ↓");
+    document.querySelectorAll(".js-menuExpandLabel").forEach(function (el) { el.textContent = menuLbl; });
+
+    var galLbl = state.galleryExpanded ? (lang === "en" ? "SHOW LESS ↑" : "POKAŻ MNIEJ ↑") : (lang === "en" ? "SHOW MORE ↓" : "POKAŻ WIĘCEJ ↓");
+    document.querySelectorAll(".js-galleryExpandLabel").forEach(function (el) { el.textContent = galLbl; });
+
+    var imgs = state.lightboxImages || [];
+    var lbImg = document.getElementById("lightbox-img");
+    if (lbImg) lbImg.src = imgs.length ? ("assets/" + imgs[state.lightboxIndex || 0]) : "";
+    var counterText = imgs.length ? (((state.lightboxIndex || 0) + 1) + " / " + imgs.length) : "";
+    document.querySelectorAll(".js-lightboxCounter").forEach(function (el) { el.textContent = counterText; });
+
+    document.querySelectorAll("[data-ph]").forEach(function (el) {
+      var txt = (PH[el.getAttribute("data-ph")] || {})[lang] || "";
+      if (el.tagName === "OPTION") el.textContent = txt;
+      else el.placeholder = txt;
+    });
+  }
+
+  window.App = App;
+  document.addEventListener("DOMContentLoaded", render);
+})();
+
+</script>
+<script>
+(function () {
+  function onScroll() {
+    var nav = document.getElementById('site-nav');
+    if (!nav) return;
+    if (window.scrollY > 40) nav.classList.add('nav-scrolled');
+    else nav.classList.remove('nav-scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.setInterval(onScroll, 500);
+  onScroll();
+})();
+</script>
 </body>
 </html>
