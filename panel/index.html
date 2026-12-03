@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single Scena — Panel zarządzania stroną</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0a09; --bg2:#110e0b; --cream:#f5f1e6; --cream2:#efe9dd;
+    --gold:#d7ab5a; --gold-d:#bd8f3f; --muted:#8a8375; --line:rgba(239,233,221,0.12);
+    --ok:#6fae7a; --danger:#c0695a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--cream);font-family:'Work Sans',sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+  #app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column}
+  .brand{display:flex;align-items:center;gap:10px;padding:18px 20px 6px}
+  .brand .mark{width:34px;height:34px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold);font-size:15px}
+  .brand b{font-family:'Playfair Display',serif;font-size:17px;letter-spacing:0.5px}
+  .brand span{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:1px}
+
+  /* ---- Login screen ---- */
+  .login-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 28px 40px;background:radial-gradient(ellipse at 50% 0%,rgba(215,171,90,0.08),transparent 60%)}
+  .login-wrap .mark-big{width:58px;height:58px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold);font-size:24px;margin:0 auto 16px}
+  .login-wrap h1{text-align:center;font-size:24px;margin:0 0 2px;font-weight:600}
+  .login-wrap .sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:28px;letter-spacing:0.3px}
+  label{display:block;font-size:11.5px;color:var(--muted);margin:14px 0 5px;letter-spacing:0.3px;text-transform:uppercase}
+  input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--cream);border-radius:9px;padding:11px 12px;font-size:14.5px;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  .btn{display:block;width:100%;background:var(--gold);color:#1a1510;border:0;border-radius:9px;padding:12px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center}
+  .btn:active{background:var(--gold-d)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--cream)}
+  .btn.sm{padding:8px 12px;font-size:13px;width:auto}
+  .btn.danger{background:transparent;border:1px solid var(--danger);color:var(--danger)}
+  .err{color:var(--danger);font-size:12.5px;min-height:16px;margin-top:8px}
+  .demo-note{margin-top:22px;padding:12px 14px;background:var(--bg2);border:1px dashed var(--line);border-radius:10px;font-size:12px;color:var(--muted);line-height:1.5}
+  .demo-note b{color:var(--cream)}
+
+  /* ---- Panel ---- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .who{font-size:12.5px;color:var(--muted)}
+  .who b{color:var(--cream)}
+  .logout{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;font-family:inherit}
+  .tabs{display:flex;gap:4px;padding:10px 14px 0;overflow-x:auto}
+  .tab{flex:1;text-align:center;padding:9px 6px;border-radius:9px 9px 0 0;font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+  .tab.on{color:var(--gold);border-color:var(--gold);background:rgba(215,171,90,0.07)}
+  .content{flex:1;padding:16px 18px 90px;overflow-y:auto}
+  .saved-banner{background:rgba(111,174,122,0.12);border:1px solid rgba(111,174,122,0.4);color:var(--ok);font-size:12.5px;padding:9px 12px;border-radius:8px;margin-bottom:14px;display:none}
+  .saved-banner.show{display:block}
+  .sec-h{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+  .sec-h:first-child{margin-top:0}
+  .sec-h h3{font-size:15.5px;margin:0;font-weight:600}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .card-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .card .t{font-weight:600;font-size:14px}
+  .card .d{font-size:12px;color:var(--muted);margin-top:2px}
+  .card .p{color:var(--gold);font-weight:600;font-size:13.5px;white-space:nowrap}
+  .row-actions{display:flex;gap:8px;margin-top:10px}
+  .row-actions .btn{flex:1}
+  .empty{color:var(--muted);font-size:12.5px;text-align:center;padding:24px 10px}
+  .photo-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .photo{position:relative;aspect-ratio:1;border-radius:9px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo .rm{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(11,10,9,0.75);color:#fff;border:0;font-size:12px;line-height:1;cursor:pointer}
+  .photo.add{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:22px;cursor:pointer;border-style:dashed}
+  .hours-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .hours-row:last-child{border:0}
+  .hours-row .day{width:76px;font-size:13px;color:var(--muted)}
+  .hours-row input{flex:1;padding:8px 9px;font-size:13px}
+  .hours-row span{color:var(--muted);font-size:12px}
+  .hours-row label.closed{display:flex;align-items:center;gap:5px;width:auto;text-transform:none;font-size:12px;color:var(--muted);margin:0;white-space:nowrap}
+  .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:calc(100% - 36px);max-width:524px}
+  #overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:flex-end;z-index:50}
+  .sheet{background:var(--bg2);width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px 18px 22px;max-height:88vh;overflow-y:auto;border-top:1px solid var(--line)}
+  .sheet h3{margin:0 0 4px;font-size:17px}
+  .sheet .close{position:absolute}
+  .top-x{float:right;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .muted{color:var(--muted)}
+  a.link{color:var(--gold);text-decoration:none;cursor:pointer}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--cream);color:#1a1510;padding:10px 18px;border-radius:30px;font-size:13px;font-weight:600;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,0.3)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ---------- demo in-memory "backend" ----------
+let S = { logged:false, tab:'koncerty' };
+
+let db = {
+  concerts: [
+    {id:'c1', title:'Noc Bluesowa — Kasia Lins Trio', date:'2025-12-12', time:'20:00', price:'20 zł', desc:'Klimatyczny wieczór z bluesem na żywo.'},
+    {id:'c2', title:'Open Mic Night', date:'2025-12-18', time:'19:30', price:'wstęp wolny', desc:'Zapisy na miejscu, każdy może zagrać 2 utwory.'},
+  ],
+  menu: [
+    {id:'m1', cat:'Piwo', name:'Pilsner lane 0,5l', price:'14 zł'},
+    {id:'m2', cat:'Piwo', name:'IPA rzemieślnicze 0,4l', price:'18 zł'},
+    {id:'m3', cat:'Drinki', name:'Old Fashioned', price:'28 zł'},
+    {id:'m4', cat:'Przekąski', name:'Deska serów i wędlin', price:'39 zł'},
+  ],
+  gallery: [
+    'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=400&q=60',
+    'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=60',
+    'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=60',
+  ],
+  hours: {
+    'Pon':{closed:true,from:'',to:''},
+    'Wt':{closed:false,from:'16:00',to:'23:00'},
+    'Śr':{closed:false,from:'16:00',to:'23:00'},
+    'Czw':{closed:false,from:'16:00',to:'00:00'},
+    'Pt':{closed:false,from:'16:00',to:'02:00'},
+    'Sob':{closed:false,from:'18:00',to:'02:00'},
+    'Nd':{closed:false,from:'18:00',to:'23:00'},
+  }
+};
+
+const ACCOUNTS = [
+  {email:'szef@singlescena.pl', pass:'demo', name:'Szef', role:'Właściciel'},
+  {email:'ania@singlescena.pl', pass:'demo', name:'Ania', role:'Strona / social media'},
+];
+
+const uid = () => Math.random().toString(36).slice(2,9);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val = id => (document.getElementById(id)||{}).value ?? '';
+const nice = ds => { const d=new Date(ds+'T00:00'); const DNI=['nie','pon','wt','śr','czw','pt','sob']; return `${DNI[d.getDay()]}, ${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}`; };
+
+function toast(msg){
+  const t=document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(),2200);
+}
+function flashSaved(){
+  const b=document.getElementById('saved-banner');
+  if(b){ b.classList.add('show'); clearTimeout(window.__sb); window.__sb=setTimeout(()=>b.classList.remove('show'),2500); }
+  toast('✅ Zapisano — zmiana widoczna na stronie');
+}
+
+function login(){
+  const email=val('li-email').trim().toLowerCase(), pass=val('li-pass');
+  const err=document.getElementById('li-err');
+  const acc=ACCOUNTS.find(a=>a.email===email && a.pass===pass);
+  if(!acc){ err.textContent='Nieprawidłowy e-mail lub hasło.'; return; }
+  S.logged=true; S.user=acc; S.tab='koncerty';
+  render();
+}
+function logout(){ S.logged=false; S.user=null; render(); }
+function go(tab){ S.tab=tab; render(); closeSheet(); }
+
+function closeSheet(){ const o=document.getElementById('overlay'); if(o) o.remove(); }
+function openSheet(html){
+  closeSheet();
+  const o=document.createElement('div'); o.id='overlay';
+  o.innerHTML = `<div class="sheet" onclick="event.stopPropagation()">${html}</div>`;
+  o.addEventListener('click', closeSheet);
+  document.body.appendChild(o);
+}
+
+// ---- Koncerty ----
+function concertForm(id){
+  const c = id ? db.concerts.find(x=>x.id===id) : {title:'',date:'',time:'20:00',price:'',desc:''};
+  openSheet(`
+    <button class="top-x" onclick="closeSheet()">×</button>
+    <h3>${id?'Edytuj koncert':'Dodaj koncert'}</h3>
+    <label>Nazwa wydarzenia</label><input id="cf-title" value="${esc(c.title)}" placeholder="np. Jazz Night">
+    <div class="two">
+      <div><label>Data</label><input id="cf-date" type="date" value="${esc(c.date)}"></div>
+      <div><label>Godzina</label><input id="cf-time" type="time" value="${esc(c.time)}"></div>
+    </div>
+    <label>Bilety</label><input id="cf-price" value="${esc(c.price)}" placeholder="np. 20 zł lub wstęp wolny">
+    <label>Opis</label><textarea id="cf-desc" rows="3" placeholder="Krótki opis widoczny na stronie">${esc(c.desc)}</textarea>
+    <div class="err" id="cf-err"></div>
+    <div class="row-actions" style="margin-top:14px">
+      ${id?`<button class="btn danger" onclick="delConcert('${id}')">Usuń</button>`:''}
+      <button class="btn" onclick="saveConcert(${id?`'${id}'`:'null'})">Zapisz</button>
+    </div>`);
+}
+function saveConcert(id){
+  const title=val('cf-title').trim(), date=val('cf-date'), time=val('cf-time'), price=val('cf-price').trim(), desc=val('cf-desc').trim();
+  if(!title||!date){ document.getElementById('cf-err').textContent='Podaj przynajmniej nazwę i datę.'; return; }
+  if(id){ Object.assign(db.concerts.find(x=>x.id===id), {title,date,time,price,desc}); }
+  else { db.concerts.push({id:uid(),title,date,time,price,desc}); }
+  db.concerts.sort((a,b)=>a.date.localeCompare(b.date));
+  closeSheet(); render(); flashSaved();
+}
+function delConcert(id){ db.concerts=db.concerts.filter(x=>x.id!==id); closeSheet(); render(); flashSaved(); }
+
+// ---- Menu ----
+function menuForm(id){
+  const m = id ? db.menu.find(x=>x.id===id) : {cat:'',name:'',price:''};
+  openSheet(`
+    <button class="top-x" onclick="closeSheet()">×</button>
+    <h3>${id?'Edytuj pozycję menu':'Dodaj pozycję menu'}</h3>
+    <label>Kategoria</label><input id="mf-cat" value="${esc(m.cat)}" placeholder="np. Piwo, Drinki, Przekąski">
+    <label>Nazwa</label><input id="mf-name" value="${esc(m.name)}" placeholder="np. IPA rzemieślnicze 0,4l">
+    <label>Cena</label><input id="mf-price" value="${esc(m.price)}" placeholder="np. 18 zł">
+    <div class="err" id="mf-err"></div>
+    <div class="row-actions" style="margin-top:14px">
+      ${id?`<button class="btn danger" onclick="delMenu('${id}')">Usuń</button>`:''}
+      <button class="btn" onclick="saveMenu(${id?`'${id}'`:'null'})">Zapisz</button>
+    </div>`);
+}
+function saveMenu(id){
+  const cat=val('mf-cat').trim()||'Inne', name=val('mf-name').trim(), price=val('mf-price').trim();
+  if(!name){ document.getElementById('mf-err').textContent='Podaj nazwę pozycji.'; return; }
+  if(id){ Object.assign(db.menu.find(x=>x.id===id), {cat,name,price}); }
+  else { db.menu.push({id:uid(),cat,name,price}); }
+  closeSheet(); render(); flashSaved();
+}
+function delMenu(id){ db.menu=db.menu.filter(x=>x.id!==id); closeSheet(); render(); flashSaved(); }
+
+// ---- Galeria ----
+function addPhoto(){
+  openSheet(`
+    <button class="top-x" onclick="closeSheet()">×</button>
+    <h3>Dodaj zdjęcie</h3>
+    <div class="muted" style="font-size:12.5px;margin-bottom:6px">W wersji produkcyjnej: wybór pliku z telefonu/komputera i wgranie na serwer. W demo wklej link do zdjęcia:</div>
+    <label>Adres URL zdjęcia</label><input id="pf-url" placeholder="https://...">
+    <div class="err" id="pf-err"></div>
+    <button class="btn" style="margin-top:14px" onclick="savePhoto()">Dodaj</button>`);
+}
+function savePhoto(){
+  const url=val('pf-url').trim();
+  if(!url){ document.getElementById('pf-err').textContent='Wklej adres zdjęcia.'; return; }
+  db.gallery.push(url); closeSheet(); render(); flashSaved();
+}
+function delPhoto(i){ db.gallery.splice(i,1); render(); flashSaved(); }
+
+// ---- Godziny ----
+function toggleClosed(day){ db.hours[day].closed=!db.hours[day].closed; render(); }
+function saveHours(){
+  Object.keys(db.hours).forEach(day=>{
+    const f=document.getElementById('h-from-'+day), t=document.getElementById('h-to-'+day);
+    if(f) db.hours[day].from=f.value; if(t) db.hours[day].to=t.value;
+  });
+  flashSaved();
+}
+
+// ---------- views ----------
+function viewConcerts(){
+  const rows = db.concerts.length ? db.concerts.map(c=>`
+    <div class="card" onclick="concertForm('${c.id}')" style="cursor:pointer">
+      <div class="card-row"><div><div class="t">${esc(c.title)}</div><div class="d">${nice(c.date)} · ${esc(c.time)}</div></div><div class="p">${esc(c.price)||'—'}</div></div>
+      ${c.desc?`<div class="d" style="margin-top:6px">${esc(c.desc)}</div>`:''}
+    </div>`).join('') : '<div class="empty">Brak zaplanowanych koncertów.</div>';
+  return `<div class="sec-h"><h3>Koncerty</h3><button class="btn sm" onclick="concertForm()">+ Dodaj</button></div>${rows}`;
+}
+function viewMenu(){
+  const cats = [...new Set(db.menu.map(m=>m.cat))];
+  const body = cats.length ? cats.map(cat=>`
+    <div class="sec-h" style="margin-top:14px"><h3 style="font-size:13.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">${esc(cat)}</h3></div>
+    ${db.menu.filter(m=>m.cat===cat).map(m=>`
+      <div class="card" onclick="menuForm('${m.id}')" style="cursor:pointer">
+        <div class="card-row"><div class="t">${esc(m.name)}</div><div class="p">${esc(m.price)}</div></div>
+      </div>`).join('')}`).join('') : '<div class="empty">Menu jest puste.</div>';
+  return `<div class="sec-h"><h3>Menu</h3><button class="btn sm" onclick="menuForm()">+ Dodaj</button></div>${body}`;
+}
+function viewGallery(){
+  const tiles = db.gallery.map((u,i)=>`<div class="photo"><img src="${esc(u)}" onerror="this.style.opacity=0.15"><button class="rm" onclick="event.stopPropagation();delPhoto(${i})">×</button></div>`).join('');
+  return `<div class="sec-h"><h3>Galeria</h3></div><div class="photo-grid">${tiles}<div class="photo add" onclick="addPhoto()">+</div></div>`;
+}
+function viewHours(){
+  const rows = Object.keys(db.hours).map(day=>{
+    const h=db.hours[day];
+    return `<div class="hours-row">
+      <div class="day">${day}</div>
+      ${h.closed?'<span class="muted" style="flex:1">Zamknięte</span>':`<input id="h-from-${day}" type="time" value="${esc(h.from)}"><span>–</span><input id="h-to-${day}" type="time" value="${esc(h.to)}">`}
+      <label class="closed"><input type="checkbox" ${h.closed?'checked':''} onchange="toggleClosed('${day}')" style="width:auto"> zamknięte</label>
+    </div>`;
+  }).join('');
+  return `<div class="sec-h"><h3>Godziny otwarcia</h3></div><div class="card">${rows}</div><button class="btn" style="margin-top:14px" onclick="saveHours()">Zapisz godziny</button>`;
+}
+
+function renderLogin(){
+  document.getElementById('app').innerHTML = `
+    <div class="login-wrap">
+      <div class="mark-big">S</div>
+      <h1>Single Scena</h1>
+      <div class="sub">Panel zarządzania stroną</div>
+      <label>E-mail</label><input id="li-email" placeholder="np. szef@singlescena.pl" value="szef@singlescena.pl">
+      <label>Hasło</label><input id="li-pass" type="password" placeholder="hasło" value="demo">
+      <div class="err" id="li-err"></div>
+      <button class="btn" style="margin-top:14px" onclick="login()">Zaloguj się</button>
+      <div class="demo-note">To jest <b>wersja demonstracyjna</b> do pokazania na spotkaniu — działa tylko w tej przeglądarce i nic nie zapisuje trwale (odświeżenie strony czyści zmiany). W wersji produkcyjnej logowanie i wszystkie zmiany będą zapisywane na serwerze i widoczne na żywej stronie od razu po zapisaniu.<br><br>
+      Konta demo: <b>szef@singlescena.pl</b> / <b>ania@singlescena.pl</b> — hasło: <b>demo</b></div>
+    </div>`;
+}
+
+function render(){
+  if(!S.logged){ renderLogin(); return; }
+  const tabs = [['koncerty','Koncerty'],['menu','Menu'],['galeria','Galeria'],['godziny','Godziny']];
+  let body;
+  if(S.tab==='koncerty') body=viewConcerts();
+  else if(S.tab==='menu') body=viewMenu();
+  else if(S.tab==='galeria') body=viewGallery();
+  else body=viewHours();
+
+  document.getElementById('app').innerHTML = `
+    <div class="topbar">
+      <div class="brand" style="padding:0"><div class="mark" style="width:28px;height:28px;font-size:12px">S</div><div><b style="font-size:14px">Single Scena</b></div></div>
+      <div style="text-align:right">
+        <div class="who"><b>${esc(S.user.name)}</b> · ${esc(S.user.role)}</div>
+        <button class="logout" onclick="logout()">Wyloguj</button>
+      </div>
+    </div>
+    <div class="tabs">${tabs.map(([k,l])=>`<div class="tab ${S.tab===k?'on':''}" onclick="go('${k}')">${l}</div>`).join('')}</div>
+    <div class="content">
+      <div class="saved-banner" id="saved-banner">✅ Zapisano — zmiana widoczna na stronie internetowej</div>
+      ${body}
+    </div>`;
+}
+
+render();
+</script>
+</body>
+</html>
